@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalAlert — 12-Member Interactive Presentation &amp; Live Demo</title>
+
+  <!-- Google Fonts: Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono, Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — SWISS CIVIC EDITORIAL (SEAMLESS PAPER, ZERO BLACK BARS)
+       ========================================================================= */
+    :root {
+      --paper: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEDE6;
+      --ink: #111318;
+      --ink-sec: #323743;
+      --muted: #5A6070;
+      --rule: #E2E0D8;
+      --rule-strong: #C9C6BA;
+
+      --crimson: #D91E36;
+      --crimson-dark: #A11226;
+      --crimson-soft: #FDF2F4;
+      --crimson-border: #F5C0C8;
+
+      --emerald: #0B875B;
+      --emerald-dark: #066342;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --amber: #C8760A;
+      --amber-dark: #925206;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FCD34D;
+
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E3A8A;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+
+      --violet: #6D28D9;
+      --violet-dark: #4C1D95;
+      --violet-soft: #F5F3FF;
+      --violet-border: #DDD6FE;
+
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-ar: 'Cairo', 'Tahoma', sans-serif;
+
+      --shadow-card: 0 2px 6px rgba(17, 19, 24, 0.04), 0 12px 30px -12px rgba(17, 19, 24, 0.09);
+      --shadow-phone: 0 30px 60px -18px rgba(12, 14, 18, 0.42), 0 10px 22px -8px rgba(12, 14, 18, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(17, 19, 24, 0.11) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    /* =========================================================================
+       2. FULL-WIDTH CHROME + SEAMLESS 1920x944 SCALED STAGE
+       ========================================================================= */
+    .chrome-top {
+      width: 100%;
+      height: 64px;
+      flex-shrink: 0;
+      padding: 0 clamp(20px, 3vw, 52px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+    }
+
+    .chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .brand-shield {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-shield::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid #FFFFFF;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .chrome-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--rule-strong);
+      flex-shrink: 0;
+    }
+
+    .member-pill {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .top-topic {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chrome-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+
+    .top-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .stage-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #deck-stage {
+      width: 1920px;
+      height: 944px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      transform-origin: center center;
+    }
+
+    .stage-main {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 28px 52px;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .slide.active {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Full-width bottom bar (72px) */
+    .chrome-bottom {
+      width: 100%;
+      height: 72px;
+      flex-shrink: 0;
+      padding: 0 clamp(20px, 3vw, 52px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .prev-btn {
+      justify-self: start;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .prev-btn:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .prev-btn.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .progress-center {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      width: 280px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 999px;
+      transition: width 0.24s ease;
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .next-btn {
+      justify-self: end;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px -8px rgba(17, 19, 24, 0.38);
+      transition: background-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .next-btn:hover {
+      background: var(--crimson);
+      transform: translateY(-1px);
+    }
+
+    .next-btn.restart { background: var(--emerald); }
+    .next-btn.restart:hover { background: var(--emerald-dark); }
+
+    /* =========================================================================
+       3. BALANCED LAYOUTS & SPEAKER CARDS
+       ========================================================================= */
+    .split-interactive {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 800px 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .speaker-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .eyebrow.crimson { background: var(--crimson-soft); border-color: var(--crimson-border); color: var(--crimson-dark); }
+    .eyebrow.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .eyebrow.amber   { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-dark); }
+    .eyebrow.cobalt  { background: var(--cobalt-soft); border-color: var(--cobalt-border); color: var(--cobalt-dark); }
+    .eyebrow.violet  { background: var(--violet-soft); border-color: var(--violet-border); color: var(--violet-dark); }
+
+    .slide-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .slide-lead {
+      margin: -6px 0 0;
+      font-size: 17.5px;
+      line-height: 1.46;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .points-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .point-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-size: 16px;
+      line-height: 1.46;
+      color: var(--ink-sec);
+    }
+
+    .point-row strong { color: var(--ink); font-weight: 700; }
+
+    .point-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .demo-btns-box {
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-btns-lbl {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .demo-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .demo-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink-sec);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+
+    .demo-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .demo-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+    .demo-stage {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    /* =========================================================================
+       4. BILINGUAL CITIZEN PHONE (400x770 BEZEL)
+       ========================================================================= */
+    .phone-bezel {
+      width: 400px;
+      height: 770px;
+      border-radius: 44px;
+      padding: 12px;
+      background: linear-gradient(155deg, #1E232E 0%, #0D1016 100%);
+      box-shadow: var(--shadow-phone);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: #FFFFFF;
+      color: var(--ink);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen[dir="rtl"] { font-family: var(--font-ar); }
+    .phone-screen[dir="rtl"] * { letter-spacing: normal !important; }
+
+    .ph-status {
+      direction: ltr;
+      height: 36px;
+      padding: 10px 20px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .ph-notch {
+      width: 88px;
+      height: 18px;
+      border-radius: 999px;
+      background: #090B10;
+    }
+
+    .ph-silent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ph-appbar {
+      min-height: 52px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(17, 19, 24, 0.08);
+      flex-shrink: 0;
+    }
+
+    .ph-app-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ph-bar-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .ph-chip {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: inherit;
+    }
+
+    .ph-chip.light { background: var(--paper); color: var(--ink); border-color: var(--rule-strong); }
+    .ph-chip.listen-light { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald-border); }
+    .ph-chip.speaking { background: var(--emerald) !important; color: #FFFFFF !important; border-color: var(--emerald) !important; }
+
+    /* Bounded Animated Listen Waveform Bar */
+    .ph-listen-bar {
+      background: #111318;
+      color: #F6F5F0;
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .wave-bar {
+      width: 3px;
+      border-radius: 3px;
+      background: #34D399;
+      animation: wavePulse 0.55s infinite ease-in-out alternate;
+    }
+
+    @keyframes wavePulse {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    .ph-body {
+      flex: 1;
+      min-height: 0;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    /* Prominent Legal Notice (Slide 2 Screen 1.1) vs Subtle Single-Line Legal Footer (Slides 3 & 5) */
+    .ph-legal-prominent {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #78350F;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ph-legal-subtle {
+      font-size: 10.5px;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--muted);
+      padding: 2px 4px;
+    }
+
+    /* Bounded Toast & Modal inside Phone or Console */
+    .bounded-toast {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 45;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: #FFFBEB;
+      border: 1.5px solid var(--amber);
+      color: #78350F;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 12px 26px -6px rgba(17, 19, 24, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .bounded-toast.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .bounded-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .bounded-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      background: rgba(17, 19, 24, 0.58);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .bounded-modal {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 48px -12px rgba(17, 19, 24, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .ph-box {
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    .ph-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .ph-input:focus { border-color: var(--cobalt); background: #FFFFFF; }
+
+    .ph-btn {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.14s ease;
+    }
+
+    .ph-btn:active { transform: scale(0.985); }
+    .ph-btn.secondary { background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule-strong); }
+
+    .ph-g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ph-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+    /* Direct 2-Second Hold DANGER Button */
+    .danger-hold {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 62px;
+      border-radius: 14px;
+      border: 2px solid var(--crimson-dark);
+      background: var(--crimson);
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 8px 20px -6px rgba(217, 30, 54, 0.45);
+    }
+
+    .danger-fill {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 0%;
+      background: #880C1E;
+      pointer-events: none;
+      transition: width 0.04s linear;
+    }
+
+    .danger-main {
+      position: relative;
+      z-index: 2;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .danger-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 10.5px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .svc-card {
+      min-height: 80px;
+      border-radius: 13px;
+      border: 2px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .svc-card.on-amb { border-color: var(--crimson); background: var(--crimson-soft); color: var(--crimson-dark); }
+    .svc-card.on-pol { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-dark); }
+    .svc-card.on-fir { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-dark); }
+
+    .opt-pill {
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 8px;
+    }
+
+    .opt-pill.on-amber   { background: var(--amber); border-color: var(--amber); color: #FFFFFF; }
+    .opt-pill.on-emerald { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 13px 10px;
+      border-radius: 14px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .step-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      color: #475569;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-dot.done { background: var(--emerald); color: #FFFFFF; }
+    .step-dot.live { background: var(--cobalt); color: #FFFFFF; box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.2); }
+    .step-line { flex: 0.6; height: 2px; background: #CBD5E1; margin-top: 13px; }
+    .step-line.done { background: var(--emerald); }
+    .step-lbl { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+
+    /* =========================================================================
+       5. SHARED TAGS, 3-PANE MASTER-DETAIL CONSOLE (SLIDE 8), SIMULATOR (SLIDE 9)
+       ========================================================================= */
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tag-high   { background: var(--emerald-soft); color: var(--emerald-dark); border-color: var(--emerald-border); }
+    .tag-med    { background: var(--amber-soft); color: var(--amber-dark); border-color: var(--amber-border); }
+    .tag-low    { background: var(--crimson-soft); color: var(--crimson-dark); border-color: var(--crimson-border); }
+    .tag-cobalt { background: var(--cobalt-soft); color: var(--cobalt-dark); border-color: var(--cobalt-border); }
+    .tag-violet { background: var(--violet-soft); color: var(--violet-dark); border-color: var(--violet-border); }
+    .tag-paper  { background: var(--paper); color: var(--ink-sec); border-color: var(--rule-strong); }
+    .tag-new    { background: var(--amber); color: #FFFFFF; font-family: var(--font-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+
+    /* Slide 8: Full-Width 3-Pane Department Console */
+    .console-slide-wrap {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .console-speaker-strip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: 14px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .console-3pane {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .console-topbar {
+      height: 50px;
+      padding: 0 22px;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .console-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 310px 1fr 440px;
+    }
+
+    .c-pane-left {
+      border-right: 1px solid var(--rule);
+      background: var(--paper);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .c-pane-center {
+      border-right: 1px solid var(--rule);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-y: auto;
+    }
+
+    .c-pane-right {
+      background: var(--paper);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .inc-item {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--rule);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+
+    .inc-item:hover { border-color: var(--ink); }
+    .inc-item.active {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    .caller-row {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1.5px solid var(--rule);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .caller-row:hover { border-color: var(--ink); }
+    .caller-row.active {
+      border-color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    .inspector-card {
+      background: var(--surface);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 15px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .new-info-banner {
+      padding: 10px 18px;
+      background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 50%, #FEF3C7 100%);
+      border-bottom: 2px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    .seen-banner {
+      padding: 9px 18px;
+      background: var(--emerald-soft);
+      border-bottom: 1px solid var(--emerald-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    .dept-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+
+    .dept-btn:hover { background: var(--paper); border-color: var(--ink); }
+    .dept-btn.primary { background: var(--emerald); color: #FFFFFF; border-color: var(--emerald); }
+    .dept-btn.primary:hover { background: var(--emerald-dark); }
+    .dept-btn.danger { color: var(--crimson-dark); border-color: var(--crimson-border); background: var(--crimson-soft); }
+    .dept-btn.danger:hover { background: var(--crimson); color: #FFFFFF; border-color: var(--crimson); }
+
+    /* Simulator & Admin Cards */
+    .panel-card {
+      width: 100%;
+      max-width: 960px;
+      background: var(--surface);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .factor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .factor-select {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Executive Slides (1, 11, 12) */
+    .exec-wrap {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ZONE 1: FULL-WIDTH TOP CHROME -->
+  <header class="chrome-top">
+    <div class="chrome-left">
+      <div class="brand-shield" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <span class="wordmark">LocalAlert</span>
+      <span class="chrome-sep" aria-hidden="true"></span>
+      <span class="member-pill" id="top-member-pill">MEMBER 01 OF 12</span>
+      <span class="top-topic" id="top-topic">Vision, Problem &amp; Scope</span>
+    </div>
+
+    <div class="chrome-right">
+      <button type="button" class="top-btn" onclick="App.reset()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Reset</span>
+      </button>
+      <button type="button" class="top-btn" onclick="App.toggleFullscreen()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <span>Fullscreen (F)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ZONE 2: SEAMLESS CENTERED 1920x944 STAGE (ZERO BLACK BARS) -->
+  <div class="stage-viewport" id="stage-viewport">
+    <div id="deck-stage">
+      <main class="stage-main">
+        <section class="slide active" id="slide-1"></section>
+        <section class="slide" id="slide-2"></section>
+        <section class="slide" id="slide-3"></section>
+        <section class="slide" id="slide-4"></section>
+        <section class="slide" id="slide-5"></section>
+        <section class="slide" id="slide-6"></section>
+        <section class="slide" id="slide-7"></section>
+        <section class="slide" id="slide-8"></section>
+        <section class="slide" id="slide-9"></section>
+        <section class="slide" id="slide-10"></section>
+        <section class="slide" id="slide-11"></section>
+        <section class="slide" id="slide-12"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ZONE 3: FULL-WIDTH BOTTOM CHROME — PREVIOUS + PROGRESS + NEXT -->
+  <footer class="chrome-bottom">
+    <button type="button" class="prev-btn is-hidden" id="prev-btn" onclick="App.prev()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      <span>Previous</span>
+    </button>
+
+    <div class="progress-center">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:8.33%;"></div>
+      </div>
+      <span class="progress-counter" id="progress-counter">01 / 12</span>
+    </div>
+
+    <button type="button" class="next-btn" id="next-btn" onclick="App.next()">
+      <span id="next-label">Next: Member 02 — Sign-Up &amp; DANGER</span>
+      <svg id="next-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </footer>
+
+  <!-- =========================================================================
+       ZERO-DEPENDENCY PRESENTATION & INTERACTIVE ENGINE
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         1. INLINE SVG ICON LIBRARY (ZERO EMOJIS ANYWHERE)
+         ----------------------------------------------------------------------- */
+      function ico(paths, size = 18, sw = 2) {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+      }
+
+      const IC = {
+        shield:  (s=18) => ico('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', s),
+        amb:     (s=22) => ico('<rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>', s),
+        pol:     (s=22) => ico('<path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><polygon points="12 7 13.4 10 16.5 10.4 14.2 12.6 14.8 15.7 12 14.2 9.2 15.7 9.8 12.6 7.5 10.4 10.6 10 12 7"/>', s, 1.8),
+        fir:     (s=22) => ico('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', s),
+        mic:     (s=18) => ico('<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>', s),
+        cam:     (s=18) => ico('<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>', s),
+        video:   (s=18) => ico('<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>', s),
+        text:    (s=18) => ico('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', s),
+        pin:     (s=18) => ico('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', s),
+        listen:  (s=15) => ico('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>', s),
+        silent:  (s=13) => ico('<path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/>', s),
+        signal:  (s=18) => ico('<path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/>', s),
+        wifiOff: (s=18) => ico('<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>', s),
+        phone:   (s=18) => ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', s),
+        check:   (s=18) => ico('<polyline points="20 6 9 17 4 12"/>', s, 2.4),
+        lock:    (s=16) => ico('<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', s),
+        warn:    (s=18) => ico('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>', s),
+        spark:   (s=18) => ico('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>', s),
+        users:   (s=18) => ico('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', s),
+        user:    (s=16) => ico('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', s),
+        globe:   (s=16) => ico('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>', s),
+        sliders: (s=18) => ico('<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>', s),
+        merge:   (s=18) => ico('<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>', s),
+        split:   (s=16) => ico('<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>', s),
+        flag:    (s=16) => ico('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>', s),
+        plus:    (s=16) => ico('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>', s),
+        cloud:   (s=18) => ico('<polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>', s),
+        clock:   (s=18) => ico('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', s),
+        pause:   (s=14) => ico('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', s),
+        play:    (s=14) => ico('<polygon points="5 3 19 12 5 21 5 3"/>', s),
+        idCard:  (s=18) => ico('<rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.5 2-2 3-2s2.4.5 3 2"/><line x1="14" y1="10" x2="19" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/>', s),
+        bell:    (s=18) => ico('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>', s),
+        x:       (s=16) => ico('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', s),
+        arrowR:  (s=22) => ico('<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', s),
+        server:  (s=18) => ico('<rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>', s),
+        grid:    (s=18) => ico('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>', s),
+        sms:     (s=18) => ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', s),
+      };
+
+      /* -----------------------------------------------------------------------
+         2. EXACT 12-SLIDE ORDER (CONSOLE = SLIDE 8, PER-CALLER TRUST = SLIDE 9)
+         ----------------------------------------------------------------------- */
+      const MEMBERS = [
+        { n: 1,  pad: '01', topic: 'Vision, Problem & Scope',              short: 'Vision & Scope' },
+        { n: 2,  pad: '02', topic: 'Sign-Up, Hold DANGER & Under-18',      short: 'Sign-Up & DANGER' },
+        { n: 3,  pad: '03', topic: 'Main Emergency Screen',                short: 'Main Screen' },
+        { n: 4,  pad: '04', topic: 'Location Picker & Duplicate Merge',    short: 'Location & Merge' },
+        { n: 5,  pad: '05', topic: 'Ask AI & Safety Fallbacks',            short: 'Ask AI & Fallbacks' },
+        { n: 6,  pad: '06', topic: 'Offline Free SMS & No Signal',         short: 'Offline Free SMS' },
+        { n: 7,  pad: '07', topic: 'Live Status, NEW INFO & Smart Cancel', short: 'Live Status' },
+        { n: 8,  pad: '08', topic: 'Department Operations Console',        short: 'Department Console' },
+        { n: 9,  pad: '09', topic: 'Per-Caller Trust Score & Anti-Abuse',  short: 'Per-Caller Trust' },
+        { n: 10, pad: '10', topic: 'Admin Settings, Routing & Security',   short: 'Admin & Security' },
+        { n: 11, pad: '11', topic: 'Non-Functional Requirements & SLAs',   short: 'Performance & SLAs' },
+        { n: 12, pad: '12', topic: 'External Interfaces, Domain & Q&A',    short: 'Interfaces & Q&A' },
+      ];
+
+      /* Helper: Per-Caller Trust Score Formula: clamp(V + P + L + H, 0, 100) */
+      function calcCallerScore(c) {
+        const H = c.pastFakes === 0 ? 15 : -(c.pastFakes * 25);
+        const raw = c.V + c.P + c.L + H;
+        const score = Math.max(0, Math.min(100, raw));
+        const tier = score >= 70 ? 'HIGH' : score >= 40 ? 'MEDIUM' : 'LOW';
+        const tagClass = score >= 70 ? 'tag-high' : score >= 40 ? 'tag-med' : 'tag-low';
+        return { score, H, tier, tagClass };
+      }
+
+      function freshIncidents() {
+        return [
+          {
+            id: 1042,
+            svcs: ['fir', 'amb'],
+            street: 'El-Tahrir St',
+            bldg: 'Bldg 14, Floor 3, Apt 9',
+            status: 'Seen by Dept',
+            hasNewInfo: true,
+            newInfoSeen: false,
+            summary: '3rd-floor fire at Bldg 14, El-Tahrir St with heavy smoke and 2 injured residents. Confirmed by 3 individual callers.',
+            pinX: 195, pinY: 105,
+            callers: [
+              {
+                id: 'c1', num: 1, name: 'Ahmed M.', phone: '+20 100 555 8421',
+                V: 35, P: 30, L: 20, pastFakes: 0, remote: false,
+                size: 'big', proofLabel: '2 Photos + Voice (0:09)',
+                note: 'Heavy smoke coming from 3rd floor balcony, two people trapped.',
+                px: 175, py: 120, isNew: false
+              },
+              {
+                id: 'c2', num: 2, name: 'Sara K.', phone: '+20 111 782 3301',
+                V: 35, P: 30, L: 0, pastFakes: 0, remote: true,
+                size: 'few', proofLabel: '10s Video + New Photo (NEW)',
+                note: 'My parents live in Apt 9 — smoke reached the stairwell (just added).',
+                px: 62, py: 178, isNew: true
+              },
+              {
+                id: 'c3', num: 3, name: 'Karim H.', phone: '+20 109 615 4420',
+                V: 35, P: 0, L: 20, pastFakes: 1, remote: false,
+                size: 'unspecified', proofLabel: 'No Proof Attached (Optional)',
+                note: 'Quick tap report from street corner — no media attached.',
+                px: 235, py: 132, isNew: false
+              },
+            ],
+          },
+          {
+            id: 1043,
+            svcs: ['fir'],
+            street: 'Side St (85m from #1042)',
+            bldg: 'Corner Pharmacy, Ground Floor',
+            status: 'Sent',
+            hasNewInfo: false,
+            newInfoSeen: false,
+            summary: 'Caller spotted rising smoke near El-Tahrir / Side St intersection (85m away from #1042).',
+            pinX: 240, pinY: 85,
+            callers: [
+              {
+                id: 'c4', num: 1, name: 'Omar A.', phone: '+20 122 440 9912',
+                V: 35, P: 15, L: 20, pastFakes: 0, remote: false,
+                size: 'few', proofLabel: 'Voice Note (0:06)',
+                note: 'Seeing thick gray smoke 85 meters away toward El-Tahrir St.',
+                px: 248, py: 96, isNew: false
+              },
+            ],
+          },
+          {
+            id: 1049,
+            svcs: ['fir'],
+            street: 'Corniche Rd',
+            bldg: 'Near Nile Bridge Exit',
+            status: 'Sent',
+            hasNewInfo: false,
+            newInfoSeen: false,
+            summary: 'Solo fire report with no attachments from an account with 2 prior confirmed false reports (no permanent ban).',
+            pinX: 140, pinY: 130,
+            callers: [
+              {
+                id: 'c5', num: 1, name: 'Tarek S.', phone: '+20 155 201 7743',
+                V: 35, P: 0, L: 0, pastFakes: 2, remote: true,
+                size: 'unspecified', proofLabel: 'No Proof Attached (Optional)',
+                note: 'Remote report with no proof; account flagged Low Trust (0/100), never banned.',
+                px: 58, py: 175, isNew: false
+              },
+            ],
+          },
+        ];
+      }
+
+      function freshState() {
+        return {
+          slide: 1,
+          lang: 'en',
+          listenText: null,
+
+          // Slide 2: Sign-Up, DANGER & Under-18
+          s2Mode: 'citizen',
+          s2DangerUnlocked: false,
+          s2OtpOpen: false,
+          s2OtpVerified: false,
+          s2ParentApproved: false,
+
+          // Slide 3: Main Emergency Screen
+          s3Mode: 'normal',
+          s3Svcs: ['amb'],
+          s3Size: null,
+          s3Proof: { photo: false, voice: false, text: false },
+          s3Note: 'Heavy smoke coming from 3rd floor',
+
+          // Slide 4: Location & Duplicate Merge (5s SRS countdown + pause)
+          s4Mode: 'near',
+          s4PinX: 165,
+          s4PinY: 115,
+          s4Bldg: 'Bldg 14, Floor 3, Apt 9',
+          s4DupTimer: 5,
+          s4DupPaused: false,
+          s4DupOutcome: null,
+
+          // Slide 5: Ask AI & Fallbacks
+          s5Mode: 'input',
+          s5Svcs: ['fir'],
+          s5Countdown: 5,
+          s5Paused: false,
+          s5Sent: false,
+
+          // Slide 6: Offline Free SMS & No Signal
+          s6Mode: 'android',
+          s6UploadPct: 0,
+          s6Synced: false,
+          s6Dialing: null,
+
+          // Slide 7: Live Status & Smart Cancel
+          s7Mode: 'live',
+          s7Step: 3,
+          s7NewInfoCount: 0,
+          s7LastInfo: null,
+
+          // Slide 8: 3-Pane Department Operations Console
+          s8Scenario: 'multi',
+          incidents: freshIncidents(),
+          nextIncId: 1051,
+          selectedIncId: 1042,
+          selectedCallerId: 'c1',
+          s8Modal: null, // null | 'notify'
+
+          // Slide 9: Per-Caller Trust Score Simulator (V + P + L + H)
+          s9Preset: 'high',
+          sim: { V: 35, P: 30, L: 20, H: 15 },
+
+          // Slide 10: Admin Console
+          s10Mode: 'settings',
+          admin: { normRad: 100, fireRad: 500, dupWin: 10, aiTimeout: 4, autoSend: 5 },
+          audit: [
+            { ts: '20:04:12', tag: 'ALERT', msg: 'Incident #1042 created — El-Tahrir St (Fire + Ambulance)' },
+            { ts: '20:05:01', tag: 'MERGE', msg: '3 individual callers grouped on #1042 (Ahmed 100 · Sara 80 · Karim 30)' },
+            { ts: '20:05:38', tag: 'VIEW',  msg: 'Dispatcher opened #1042 → Citizen status updated to Seen by Dept' },
+            { ts: '20:06:14', tag: 'INFO',  msg: 'Caller #2 (Sara K.) pushed NEW INFO photo + text note to #1042' },
+          ],
+        };
+      }
+
+      let S = freshState();
+      let holdInt = null, dupInt = null, aiInt = null, uploadInt = null;
+      const toastTimers = {};
+
+      function clearTimers() {
+        if (holdInt) { clearInterval(holdInt); holdInt = null; }
+        if (dupInt) { clearInterval(dupInt); dupInt = null; }
+        if (aiInt) { clearInterval(aiInt); aiInt = null; }
+        if (uploadInt) { clearInterval(uploadInt); uploadInt = null; }
+      }
+
+      function tsNow() { return new Date().toTimeString().slice(0, 8); }
+      function logAudit(tag, msg) {
+        S.audit.unshift({ ts: tsNow(), tag, msg });
+        if (S.audit.length > 16) S.audit.pop();
+      }
+
+      /* -----------------------------------------------------------------------
+         3. VIEWPORT SCALING (SEAMLESS 1920x944 CENTERED STAGE)
+         ----------------------------------------------------------------------- */
+      function scaleStage() {
+        const vp = document.getElementById('stage-viewport');
+        const el = document.getElementById('deck-stage');
+        if (!vp || !el) return;
+        const scale = Math.min(vp.clientWidth / 1920, vp.clientHeight / 944);
+        el.style.transform = `scale(${scale})`;
+      }
+
+      /* -----------------------------------------------------------------------
+         4. BOUNDED TOAST (TERRITORY GUARD & ACTION FEEDBACK)
+         ----------------------------------------------------------------------- */
+      function showToast(slideNum, msg, isOk = false) {
+        const el = document.getElementById(`toast-s${slideNum}`);
+        if (!el) return;
+        el.innerHTML = `${isOk ? IC.check(16) : IC.lock(16)}<span>${msg}</span>`;
+        el.className = 'bounded-toast show' + (isOk ? ' ok' : '');
+        clearTimeout(toastTimers[slideNum]);
+        toastTimers[slideNum] = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      /* -----------------------------------------------------------------------
+         5. OFFLINE LISTEN BUTTON (BOUNDED WAVEFORM + PAUSES SLIDE 5 AI TIMER)
+         ----------------------------------------------------------------------- */
+      function stopListen() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        S.listenText = null;
+      }
+
+      function listenCopy(slideNum) {
+        const ar = S.lang === 'ar';
+        const map = {
+          2: ar ? 'اضغط باستمرار ثانيتين على زر DANGER للإنقاذ الفوري، أو سجّل مرة واحدة بدون باسورد.' : 'Hold DANGER for 2 seconds for instant rescue, or sign up once without a password.',
+          3: ar ? 'اختر إسعاف أو شرطة أو مطافي، ثم اضغط أرسل النجدة الآن. الحجم والإثبات اختياريان.' : 'Pick Ambulance, Police, or Fire, then tap Send Help Now. Size and proof are optional.',
+          4: ar ? 'حرّك الدبوس لتحديد الموقع. إذا طابق بلاغًا مفتوحًا اختر نفس المشكلة أو مختلفة.' : 'Tap the map to move the pin. If an open alert matches, choose Same Problem or Different.',
+          5: ar ? 'الذكاء الاصطناعي اختار الجهة وكتب الملخص. تم إيقاف عداد الـ 5 ثواني مؤقتًا أثناء الاستماع.' : 'AI chose the service and wrote a summary. The 5-second countdown is paused while Listen plays.',
+          6: ar ? 'لا يوجد إنترنت الآن. أرسل Free SMS مجاني برصيد صفر جنيه أو اتصل بـ 122 أو 123 أو 180.' : 'No internet detected. Send a 0 EGP Free SMS, or dial 122, 123, or 180 directly.',
+          7: ar ? 'المساعدة في الطريق إليك الآن. يمكنك إضافة صورة أو صوت أو نص أو إلغاء بلاغك بأمان.' : 'Help is on the way. You can add photo, voice, or text anytime, or cancel safely.',
+        };
+        return map[slideNum] || map[3];
+      }
+
+      function toggleListen(slideNum) {
+        if (S.listenText) {
+          stopListen();
+          renderSlide(slideNum);
+          return;
+        }
+        const txt = listenCopy(slideNum);
+        S.listenText = txt;
+
+        if (slideNum === 5 && S.s5Mode === 'result') {
+          S.s5Paused = true;
+          if (aiInt) { clearInterval(aiInt); aiInt = null; }
+        }
+
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = S.lang === 'ar' ? 'ar-EG' : 'en-US';
+            u.onend = () => { S.listenText = null; renderSlide(S.slide); };
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }
+        renderSlide(slideNum);
+      }
+
+      /* -----------------------------------------------------------------------
+         6. SHARED BUILDERS: SPEAKER CARD & 400x770 BILINGUAL CITIZEN PHONE
+         ----------------------------------------------------------------------- */
+      function speakerCard({ badge, color = '', title, lead, points, buttonsHtml = '' }) {
+        return `
+          <div class="speaker-card">
+            <span class="eyebrow ${color}">${badge}</span>
+            <h1 class="slide-h1">${title}</h1>
+            <p class="slide-lead">${lead}</p>
+            <ul class="points-list">
+              ${points.map(p => `
+                <li class="point-row">
+                  <span class="point-ico">${p.ico}</span>
+                  <span>${p.txt}</span>
+                </li>
+              `).join('')}
+            </ul>
+            ${buttonsHtml ? `
+              <div class="demo-btns-box">
+                <span class="demo-btns-lbl">Demo Buttons</span>
+                <div class="demo-btns-row">${buttonsHtml}</div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function citizenPhone({ slideNum, barBg, barColor, title, signal = '5G', body, overlay = '' }) {
+        const ar = S.lang === 'ar';
+        const isLight = barColor !== '#FFFFFF';
+        const speaking = !!S.listenText;
+
+        return `
+          <div class="phone-bezel">
+            <div class="phone-screen" dir="${ar ? 'rtl' : 'ltr'}">
+              <div class="ph-status" style="background:${barBg};color:${barColor};">
+                <span>9:41</span>
+                <div class="ph-notch"></div>
+                <span class="ph-silent-badge">${IC.silent(12)}<span>Silent · ${signal}</span></span>
+              </div>
+
+              <div class="ph-appbar" style="background:${barBg};color:${barColor};">
+                <span class="ph-app-title">${title}</span>
+                <div class="ph-bar-btns">
+                  <button type="button" class="ph-chip ${isLight ? 'light' : ''}" onclick="App.toggleLang()">
+                    ${IC.globe(12)}<span>${ar ? 'EN' : 'عربي'}</span>
+                  </button>
+                  <button type="button" class="ph-chip ${isLight ? 'listen-light' : ''} ${speaking ? 'speaking' : ''}" onclick="App.toggleListen(${slideNum})">
+                    ${IC.listen(13)}<span>${speaking ? (ar ? 'إيقاف' : 'Stop') : (ar ? 'استمع' : 'Listen')}</span>
+                  </button>
+                </div>
+              </div>
+
+              ${speaking ? `
+                <div class="ph-listen-bar">
+                  <div class="wave-bars" aria-hidden="true">
+                    <span class="wave-bar" style="animation-delay:0s"></span>
+                    <span class="wave-bar" style="animation-delay:0.14s"></span>
+                    <span class="wave-bar" style="animation-delay:0.28s"></span>
+                    <span class="wave-bar" style="animation-delay:0.1s"></span>
+                  </div>
+                  <div style="flex:1;font-size:11.5px;font-weight:600;line-height:1.35;">${S.listenText}</div>
+                  <button type="button" style="border:none;background:none;color:#FCD34D;cursor:pointer;padding:2px;" onclick="App.stopListen()">${IC.x(14)}</button>
+                </div>
+              ` : ''}
+
+              <div class="ph-body">${body}</div>
+              ${overlay}
+              <div class="bounded-toast" id="toast-s${slideNum}" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -----------------------------------------------------------------------
+         7. ALL 12 SLIDE RENDERERS
+         ----------------------------------------------------------------------- */
+
+      // === SLIDE 1: MEMBER 01 — VISION, PROBLEM & SCOPE ===
+      function renderSlide1() {
+        const defaults = [
+          { ico: IC.grid(20),   t: 'Large Icons & Colors',  s: 'No reading required' },
+          { ico: IC.silent(20), t: 'Silent by Default',     s: 'No sound or flash' },
+          { ico: IC.listen(20), t: 'Offline Listen',        s: 'On-device AR / EN voice' },
+          { ico: IC.globe(20),  t: 'Bilingual AR / EN',     s: 'Full RTL & LTR switch' },
+          { ico: IC.cam(20),    t: 'Photo, Voice & Text',   s: 'Attach any proof, all optional' },
+          { ico: IC.signal(20), t: 'Works Offline',         s: 'Free SMS + 122 / 123 / 180' },
+        ];
+
+        return `
+          <div class="exec-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:28px;">
+              <div>
+                <span class="eyebrow crimson">Member 01 / 12 · Vision, Problem &amp; Scope</span>
+                <h1 style="margin:12px 0 0;font-family:var(--font-display);font-size:60px;font-weight:800;letter-spacing:-0.035em;line-height:1.03;color:var(--ink);">
+                  One Tap Between Panic and Rescue.
+                </h1>
+              </div>
+              <div style="text-align:right;font-family:var(--font-mono);font-size:14px;color:var(--muted);line-height:1.6;">
+                <div>DIRECT EMERGENCY DISPATCH PLATFORM</div>
+                <div style="color:var(--crimson);font-weight:700;">COMPLEMENTS 122 · 123 · 180</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:stretch;">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;">
+                <div class="bento-card" style="border-top:4px solid var(--crimson);justify-content:space-between;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:var(--crimson-soft);color:var(--crimson);display:flex;align-items:center;justify-content:center;">${IC.phone(22)}</div>
+                    <span class="tag-pill tag-low" style="font-family:var(--font-mono);font-size:11px;">122 · 123 · 180</span>
+                  </div>
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:23px;font-weight:800;margin-bottom:8px;">Fragmented Numbers</div>
+                    <p style="margin:0;font-size:16px;line-height:1.5;color:var(--ink-sec);">Under panic, callers hesitate between separate police, ambulance, and fire hotlines — or need multiple departments at once.</p>
+                  </div>
+                  <div style="padding-top:12px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--crimson-dark);">
+                    Fix: 1 screen + multi-service + Ask AI
+                  </div>
+                </div>
+
+                <div class="bento-card" style="border-top:4px solid var(--amber);justify-content:space-between;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:var(--amber-soft);color:var(--amber);display:flex;align-items:center;justify-content:center;">${IC.cam(22)}</div>
+                    <span class="tag-pill tag-med" style="font-family:var(--font-mono);font-size:11px;">VOICE ONLY</span>
+                  </div>
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:23px;font-weight:800;margin-bottom:8px;">Zero Visual Proof</div>
+                    <p style="margin:0;font-size:16px;line-height:1.5;color:var(--ink-sec);">Phone calls cannot attach scene photos, 10-second videos, or exact GPS pins when a caller is injured, indoors, or hiding.</p>
+                  </div>
+                  <div style="padding-top:12px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--amber-dark);">
+                    Fix: Auto GPS + optional media proof
+                  </div>
+                </div>
+
+                <div class="bento-card" style="border-top:4px solid var(--cobalt);justify-content:space-between;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div style="width:44px;height:44px;border-radius:12px;background:var(--cobalt-soft);color:var(--cobalt);display:flex;align-items:center;justify-content:center;">${IC.merge(22)}</div>
+                    <span class="tag-pill tag-cobalt" style="font-family:var(--font-mono);font-size:11px;">CALL FLOOD</span>
+                  </div>
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:23px;font-weight:800;margin-bottom:8px;">Duplicate Call Flood</div>
+                    <p style="margin:0;font-size:16px;line-height:1.5;color:var(--ink-sec);">Dozens of bystanders calling about the same fire or highway crash overwhelm dispatchers instead of grouping into one clean view.</p>
+                  </div>
+                  <div style="padding-top:12px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt-dark);">
+                    Fix: Smart grouping + per-caller trust
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-card" style="background:var(--ink);color:#FFFFFF;border-color:var(--ink);justify-content:space-between;padding:28px 32px;">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.06em;color:#94A3B8;margin-bottom:8px;">TARGET AUDIENCE</div>
+                  <div style="font-family:var(--font-display);font-size:29px;font-weight:800;line-height:1.18;margin-bottom:14px;">
+                    Designed for Everyone — Accessible by Default.
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:9px;">
+                    ${['Citizens', 'Children (<18)', 'Elderly', 'Non-Readers', 'Foreigners & Tourists'].map(a => `
+                      <span style="padding:7px 14px;border-radius:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);font-size:14.5px;font-weight:600;">${a}</span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                  <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:13px 15px;">
+                    <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#34D399;margin-bottom:4px;">DIRECT BRIDGE</div>
+                    <div style="font-size:14.5px;line-height:1.45;color:#E2E8F0;">Citizen-to-Department only — <strong>no in-app live chat</strong> and no internal agency workflows.</div>
+                  </div>
+                  <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:13px 15px;">
+                    <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#FCD34D;margin-bottom:4px;">COMPLEMENTARY ROLE</div>
+                    <div style="font-size:14.5px;line-height:1.45;color:#E2E8F0;">Supports official emergency numbers (e.g., <strong>122 / 123 / 180</strong>) — never replaces them.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:0.06em;color:var(--muted);margin-bottom:10px;">
+                6 APP-WIDE DEFAULTS ACTIVE ON EVERY SCREEN
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;">
+                ${defaults.map(d => `
+                  <div style="background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:16px 17px;display:flex;align-items:center;gap:12px;">
+                    <div style="width:38px;height:38px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;color:var(--ink);flex-shrink:0;">${d.ico}</div>
+                    <div>
+                      <div style="font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.25;">${d.t}</div>
+                      <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${d.s}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 2: MEMBER 02 — SIGN-UP, HOLD DANGER & UNDER-18 ===
+      function renderSlide2() {
+        const ar = S.lang === 'ar';
+        const legalProminent = ar
+          ? 'مكمّل لأرقام الطوارئ <strong>122 / 123 / 180</strong> · البلاغات الكاذبة عليها مساءلة قانونية'
+          : 'Complements <strong>122 / 123 / 180</strong> · False reports carry legal penalties';
+
+        const buttonsHtml = [
+          ['citizen',    'Citizen Sign-Up'],
+          ['foreigner',  'Foreigner Sign-Up'],
+          ['u18',        'Under 18 (Parent)'],
+          ['parent_sms', 'Parent SMS'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s2Mode === id ? 'active' : ''}" onclick="App.s2SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 02 / 12 · Access & Identity',
+          color: 'crimson',
+          title: 'Sign-Up, Hold DANGER & Under-18',
+          lead: 'One-time passwordless setup — plus instant rescue directly on Screen 1.1.',
+          points: [
+            { ico: IC.warn(17),   txt: '<strong>Direct 2-Second Hold DANGER:</strong> Hold directly on Screen 1.1 (prevents pocket dials) for <strong>1 instant rescue</strong> linked to Device ID; sign-up is mandatory once closed.' },
+            { ico: IC.idCard(17), txt: '<strong>Citizen Sign-Up:</strong> Full Name (1st time) + <strong>14-digit National ID</strong> (officially verified, auto age check; under 15 enters birth certificate ID) + Phone + 6-digit SMS OTP.' },
+            { ico: IC.globe(17),  txt: '<strong>Foreigner Sign-Up:</strong> Passport Number + Nationality + Date of Birth + Phone with country code + 6-digit OTP.' },
+            { ico: IC.users(17),  txt: '<strong>Under-18 Protection:</strong> Auto-detected from ID/DOB → 1-step Parent Approval + automatic Parent SMS on every alert + auto-upgrade to Adult at 18.' },
+          ],
+          buttonsHtml,
+        });
+
+        let phone = '';
+        if (S.s2Mode === 'u18') {
+          phone = citizenPhone({
+            slideNum: 2, barBg: '#C8760A', barColor: '#FFFFFF',
+            title: ar ? 'موافقة ولي الأمر (<18)' : 'Parent Approval (<18)',
+            body: `
+              <div class="ph-box" style="background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber-dark);font-weight:700;">
+                ${ar ? 'تم اكتشاف سن أقل من 18 تلقائيًا (14 سنة) — موافقة ولي الأمر في خطوة واحدة:' : 'Age under 18 auto-detected (Age 14) — 1-step parent approval:'}
+              </div>
+              <input class="ph-input" dir="ltr" value="Parent ID / Passport: 27604122700841" readonly />
+              <input class="ph-input" dir="ltr" value="Parent Phone: +20 109 888 1122" readonly />
+              <input class="ph-input" dir="ltr" value="Parent 6-Digit SMS Code: 519204" readonly />
+              <button type="button" class="ph-btn" style="background:var(--emerald);" onclick="App.s2ApproveParent()">
+                ${IC.check(17)}<span>${S.s2ParentApproved ? (ar ? 'تمت موافقة ولي الأمر — الحساب مفعّل' : 'Parent Approved — Account Active') : (ar ? 'تأكيد كود ولي الأمر وتفعيل الحساب' : 'Verify Parent Code & Activate')}</span>
+              </button>
+              <div class="ph-box" style="font-size:12px;color:var(--ink-sec);margin-top:auto;">
+                <strong>${ar ? 'ترقية تلقائية:' : 'Auto-Upgrade:'}</strong> ${ar ? 'يتحول الحساب لحساب بالغ تلقائيًا عند بلوغ 18 سنة، ويصل SMS لولي الأمر عند كل بلاغ.' : 'Upgrades automatically to an Adult account at age 18. Parent gets SMS on every alert.'}
+              </div>
+            `,
+          });
+        } else if (S.s2Mode === 'parent_sms') {
+          phone = citizenPhone({
+            slideNum: 2, barBg: '#111318', barColor: '#FFFFFF',
+            title: ar ? 'رسائل SMS — موبايل ولي الأمر' : 'Messages — Parent Phone',
+            body: `
+              <div style="text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);padding-top:10px;">AUTOMATIC SMS · TODAY 9:42 PM</div>
+              <div class="ph-box" style="background:#FFFFFF;border:2px solid var(--crimson);padding:16px;display:flex;flex-direction:column;gap:10px;">
+                <span class="tag-pill tag-low" style="align-self:flex-start;font-size:11px;">${IC.warn(13)}<span>${ar ? 'تنبيه طوارئ فوري' : 'EMERGENCY ALERT'}</span></span>
+                <div style="font-size:14px;font-weight:700;line-height:1.55;">
+                  ${ar
+                    ? 'تنبيه LocalAlert: ابنك <strong>[أحمد]</strong> طلب <strong>إسعاف</strong> في <strong>شارع التحرير</strong> الساعة 9:42 م.'
+                    : 'LocalAlert Notice: Your child <strong>[Ahmed]</strong> requested <strong>Ambulance</strong> at <strong>El-Tahrir St</strong> at 9:42 PM.'}
+                </div>
+                <div class="ph-g2">
+                  <div class="ph-box" style="text-align:center;font-weight:700;color:var(--cobalt);background:var(--cobalt-soft);border-color:var(--cobalt-border);">${ar ? 'فتح الموقع' : 'Open Map'}</div>
+                  <div class="ph-box" style="text-align:center;font-weight:700;color:var(--crimson);background:var(--crimson-soft);border-color:var(--crimson-border);">${ar ? 'اتصال 123' : 'Call 123'}</div>
+                </div>
+              </div>
+              <div class="ph-box" style="background:var(--emerald-soft);border-color:var(--emerald-border);color:var(--emerald-dark);font-weight:700;text-align:center;margin-top:auto;">
+                ${ar ? 'تصل كرسالة SMS عادية حتى لو ولي الأمر غير مثبّت للتطبيق.' : 'Works via standard SMS — even if the parent does not have the app installed.'}
+              </div>
+            `,
+          });
+        } else {
+          const isForeign = S.s2Mode === 'foreigner';
+          phone = citizenPhone({
+            slideNum: 2, barBg: '#F6F5F0', barColor: '#111318',
+            title: ar ? 'أهلًا بك في LocalAlert' : 'Welcome to LocalAlert',
+            body: `
+              <!-- DIRECT 2-SECOND HOLD DANGER BAR RIGHT ON SCREEN 1.1 -->
+              <div id="danger-hold-btn" class="danger-hold" role="button" tabindex="0">
+                <div id="danger-hold-fill" class="danger-fill" style="width:${S.s2DangerUnlocked ? '100%' : '0%'};"></div>
+                <span id="danger-hold-main" class="danger-main">
+                  ${S.s2DangerUnlocked ? IC.check(17) : IC.warn(17)}
+                  <span>${S.s2DangerUnlocked
+                    ? (ar ? 'تم فتح الإنقاذ الفوري (Device ID)' : '1-Time DANGER Rescue Unlocked')
+                    : (ar ? 'اضغط ثانيتين — DANGER (إنقاذ فوري)' : 'HOLD 2s — DANGER (Instant Rescue)')}</span>
+                </span>
+                <span class="danger-sub">
+                  ${S.s2DangerUnlocked
+                    ? (ar ? 'مربوط بالـ Device ID · التسجيل إجباري بعد الإغلاق' : 'Linked to Device ID · Sign-up required after close')
+                    : (ar ? 'اضغط باستمرار ثانيتين لمنع الضغط بالخطأ' : 'Press & hold 2.0s directly here · Prevents pocket dials')}
+                </span>
+              </div>
+
+              ${S.s2DangerUnlocked ? `
+                <div class="ph-box" style="background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span style="font-weight:700;font-size:12px;">${ar ? 'جاهز لبلاغ طوارئ فوري واحد بدون تسجيل.' : '1 instant emergency rescue unlocked.'}</span>
+                  <button type="button" style="border:1px solid var(--emerald);background:#FFFFFF;color:var(--emerald-dark);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;" onclick="App.s2ResetDanger()">Reset</button>
+                </div>
+              ` : ''}
+
+              ${isForeign ? `
+                <input class="ph-input" value="Emily Carter" aria-label="Full Name" />
+                <input class="ph-input" dir="ltr" value="Passport: GB54981203" aria-label="Passport Number" />
+                <div class="ph-g2">
+                  <input class="ph-input" value="United Kingdom" aria-label="Nationality" />
+                  <input class="ph-input" dir="ltr" value="DOB: 1997-04-18" aria-label="Date of Birth" />
+                </div>
+                <input class="ph-input" dir="ltr" value="+44 7700 900123" aria-label="Phone with country code" />
+              ` : `
+                <input class="ph-input" value="${ar ? 'أحمد محمد حسن (أول مرة)' : 'Ahmed Mohamed (1st time)'}" aria-label="Full Name" />
+                <input class="ph-input" dir="ltr" value="National ID: 29908152701452" aria-label="14-Digit National ID" />
+                <input class="ph-input" dir="ltr" value="+20 100 555 8421" aria-label="Phone Number" />
+                <div style="font-size:11px;color:var(--muted);font-weight:600;padding:0 2px;">
+                  ${ar ? 'تحقق رسمي وحساب السن تلقائيًا · تحت 15 يدخل الـ 14 رقم من شهادة الميلاد' : 'Official age check · Under 15 enters 14-digit birth certificate ID'}
+                </div>
+              `}
+
+              ${S.s2OtpOpen ? `
+                <div class="ph-box" style="border:1.5px solid var(--cobalt);background:#FFFFFF;display:flex;flex-direction:column;gap:8px;">
+                  <div style="font-size:11.5px;font-weight:700;color:var(--cobalt);">${ar ? 'أدخل كود SMS من 6 أرقام:' : 'Enter 6-Digit SMS OTP:'}</div>
+                  <div style="display:flex;gap:8px;">
+                    <input class="ph-input" dir="ltr" value="482910" style="font-family:var(--font-mono);text-align:center;letter-spacing:3px;font-weight:700;" />
+                    <button type="button" class="ph-btn" style="width:auto;min-height:42px;background:var(--emerald);padding:0 16px;" onclick="App.s2VerifyOtp()">${ar ? 'تأكيد' : 'Verify'}</button>
+                  </div>
+                </div>
+              ` : `
+                <button type="button" class="ph-btn" style="background:var(--ink);" onclick="App.s2SendOtp()">
+                  ${S.s2OtpVerified ? IC.check(17) : IC.sms(17)}
+                  <span>${S.s2OtpVerified ? (ar ? 'تم التوثيق بنجاح (بدون باسورد)' : 'Verified & Registered (Passwordless)') : (ar ? 'إرسال كود SMS (6 أرقام)' : 'Send 6-Digit SMS OTP')}</span>
+                </button>
+              `}
+
+              <!-- PROMINENT CRYSTAL-CLEAR LEGAL NOTICE BANNER ON FIRST LOGIN SCREEN -->
+              <div class="ph-legal-prominent" style="margin-top:auto;">
+                <span style="color:var(--amber-dark);margin-top:1px;">${IC.shield(16)}</span>
+                <span>${legalProminent}</span>
+              </div>
+            `,
+          });
+        }
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 3: MEMBER 03 — MAIN EMERGENCY SCREEN ===
+      function renderSlide3() {
+        const ar = S.lang === 'ar';
+        const legalSubtle = ar
+          ? 'يدعم 122 · 123 · 180 — البلاغات الكاذبة عليها مساءلة قانونية'
+          : 'Supports 122 · 123 · 180 — False reports carry legal penalties';
+
+        const buttonsHtml = [
+          ['normal',   'Normal Screen'],
+          ['proof',    'With Photo & Text'],
+          ['weak_gps', 'Weak GPS (Indoors)'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s3Mode === id ? 'active' : ''}" onclick="App.s3SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 03 / 12 · Citizen Main Screen',
+          color: 'emerald',
+          title: 'Main Emergency Screen',
+          lead: 'Zero-friction emergency reporting built around the minimum 1-input rule.',
+          points: [
+            { ico: IC.check(17),  txt: '<strong>Minimum 1 Input Rule:</strong> Pick 1 or more services (Ambulance, Police, Fire) OR tap Ask AI — everything else stays optional.' },
+            { ico: IC.users(17),  txt: '<strong>Optional Problem Size:</strong> 1 Person, Few People, or Big Crisis (automatically recorded as <strong>Unspecified</strong> when skipped).' },
+            { ico: IC.cam(17),    txt: '<strong>Optional Proof:</strong> Auto-compressed Photo (&lt;500 KB) / 10s Video (&lt;5 MB), Voice Note, or Write Text.' },
+            { ico: IC.silent(17), txt: '<strong>Silent &amp; Fixed Legal Footer:</strong> Silent by default, offline <strong>Listen</strong> button, and clean legal notice under Send (no blocking popup).' },
+          ],
+          buttonsHtml,
+        });
+
+        const isWeak = S.s3Mode === 'weak_gps';
+        const p = S.s3Proof;
+        const sizeTxt = S.s3Size === '1' ? (ar ? 'شخص واحد' : '1 Person')
+          : S.s3Size === 'few' ? (ar ? 'عدة أشخاص' : 'Few People')
+          : S.s3Size === 'big' ? (ar ? 'أزمة كبيرة' : 'Big Crisis')
+          : (ar ? 'غير محدد' : 'Unspecified');
+
+        const phone = citizenPhone({
+          slideNum: 3, barBg: '#111318', barColor: '#FFFFFF',
+          title: ar ? 'طلب طوارئ فوري' : 'Emergency Help',
+          body: `
+            <div class="ph-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;${isWeak ? 'background:var(--amber-soft);border-color:var(--amber);' : ''}">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;color:${isWeak ? 'var(--amber-dark)' : 'var(--ink)'};">
+                ${IC.pin(15)}<span>${isWeak ? (ar ? 'GPS ضعيف — تقدير Wi-Fi / الشبكة' : 'Weak GPS — Wi-Fi/Cell Estimate') : (ar ? 'شارع التحرير — GPS تلقائي' : 'El-Tahrir St — Auto GPS')}</span>
+              </span>
+              <button type="button" style="border:none;background:var(--cobalt);color:#FFFFFF;height:28px;padding:0 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;" onclick="App.guard(3, 'Location Picker belongs to Member 04 — stay on your slide.')">
+                ${ar ? 'تغيير' : 'Change →'}
+              </button>
+            </div>
+
+            <div>
+              <div style="font-size:11.5px;font-weight:700;margin-bottom:6px;">${ar ? '1. اختر الجهة (مدخل واحد على الأقل)' : '1. Pick Service (1+ Required)'}</div>
+              <div class="ph-g3">
+                <button type="button" class="svc-card ${S.s3Svcs.includes('amb') ? 'on-amb' : ''}" onclick="App.s3ToggleSvc('amb')">${IC.amb(24)}<span>${ar ? 'إسعاف' : 'Ambulance'}</span></button>
+                <button type="button" class="svc-card ${S.s3Svcs.includes('pol') ? 'on-pol' : ''}" onclick="App.s3ToggleSvc('pol')">${IC.pol(24)}<span>${ar ? 'شرطة' : 'Police'}</span></button>
+                <button type="button" class="svc-card ${S.s3Svcs.includes('fir') ? 'on-fir' : ''}" onclick="App.s3ToggleSvc('fir')">${IC.fir(24)}<span>${ar ? 'مطافي' : 'Fire'}</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:11.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;">
+                <span>${ar ? '2. حجم المشكلة (اختياري)' : '2. Problem Size (Optional)'}</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${sizeTxt}</span>
+              </div>
+              <div class="ph-g3">
+                <button type="button" class="opt-pill ${S.s3Size === '1' ? 'on-amber' : ''}" onclick="App.s3ToggleSize('1')">${ar ? 'شخص واحد' : '1 Person'}</button>
+                <button type="button" class="opt-pill ${S.s3Size === 'few' ? 'on-amber' : ''}" onclick="App.s3ToggleSize('few')">${ar ? 'عدة أشخاص' : 'Few People'}</button>
+                <button type="button" class="opt-pill ${S.s3Size === 'big' ? 'on-amber' : ''}" onclick="App.s3ToggleSize('big')">${ar ? 'أزمة كبيرة' : 'Big Crisis'}</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:11.5px;font-weight:700;">${ar ? '3. إثبات اختياري' : '3. Proof (Optional)'}</div>
+              <div class="ph-g3">
+                <button type="button" class="opt-pill ${p.photo ? 'on-emerald' : ''}" onclick="App.s3ToggleProof('photo')">${IC.cam(14)}<span>${ar ? 'صورة/فيديو' : 'Photo/Vid'}</span></button>
+                <button type="button" class="opt-pill ${p.voice ? 'on-emerald' : ''}" onclick="App.s3ToggleProof('voice')">${IC.mic(14)}<span>${ar ? 'فويس' : 'Voice'}</span></button>
+                <button type="button" class="opt-pill ${p.text ? 'on-emerald' : ''}" onclick="App.s3ToggleProof('text')">${IC.text(14)}<span>${ar ? 'نص' : 'Write Text'}</span></button>
+              </div>
+              ${(p.photo || p.voice) ? `
+                <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--emerald-dark);">
+                  ${p.photo ? 'scene_1.jpg (340 KB < 500 KB)  ' : ''}${p.voice ? 'voice_01.m4a (0:07)' : ''}
+                </div>
+              ` : ''}
+              ${p.text ? `<input class="ph-input" style="height:38px;" value="${ar ? 'دخان كثيف طالع من الدور الثالث' : S.s3Note}" oninput="App.s3SetNote(this.value)" />` : ''}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:auto;">
+              <button type="button" class="ph-btn secondary" style="min-height:40px;border-color:var(--violet);color:var(--violet-dark);background:var(--violet-soft);" onclick="App.guard(3, 'Ask AI belongs to Member 05 — stay on your slide.')">
+                ${IC.spark(16)}<span>${ar ? 'مش متأكد؟ اسأل الذكاء الاصطناعي' : 'Not Sure? Ask AI'}</span>
+              </button>
+              <button type="button" class="ph-btn" style="background:var(--crimson);" onclick="App.s3Send()">
+                ${IC.warn(17)}<span>${ar ? 'أرسل النجدة الآن' : 'SEND HELP NOW'}</span>
+              </button>
+              <div class="ph-legal-subtle">${legalSubtle}</div>
+            </div>
+          `,
+        });
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 4: MEMBER 04 — LOCATION PICKER & DUPLICATE MERGE (15s PAUSEABLE) ===
+      function renderSlide4() {
+        const ar = S.lang === 'ar';
+        const buttonsHtml = [
+          ['near',       'Near Location'],
+          ['far',        'Far Location (>1km)'],
+          ['dup_popup',  'Duplicate Popup'],
+          ['auto_merge', 'Auto-Merge (5s)'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s4Mode === id ? 'active' : ''}" onclick="App.s4SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 04 / 12 · Location & Grouping',
+          color: 'cobalt',
+          title: 'Location Picker & Duplicate Merge',
+          lead: 'Click the map to test pin distance, Remote Reporter tagging, and smart grouping.',
+          points: [
+            { ico: IC.pin(17),    txt: '<strong>Flexible Location:</strong> Auto GPS → Wi-Fi/Cell indoors → manual pin/search at any distance + optional Building / Floor / Apt / Landmark.' },
+            { ico: IC.signal(17), txt: '<strong>Remote Reporter (&gt;1 km):</strong> Dropping a pin over 1 km away from user GPS auto-tags <strong>Remote Reporter</strong> (e.g., reporting for family).' },
+            { ico: IC.merge(17),  txt: '<strong>Duplicate Check:</strong> Matches <strong>OPEN alerts</strong> of the <strong>same service</strong> within <strong>10 min</strong> &amp; <strong>100m</strong> (or <strong>500m</strong> for fires &amp; highways).' },
+            { ico: IC.globe(17),  txt: '<strong>Street Name Guard:</strong> Compares Google Maps street names to avoid merging parallel streets; auto-merges on timeout (<strong>5s default, configurable by Admin</strong> — pauseable below during live demo).' },
+          ],
+          buttonsHtml,
+        });
+
+        const dx = S.s4PinX - 66;
+        const dy = S.s4PinY - 200;
+        const distKm = Math.max(0.05, +(Math.hypot(dx, dy) / 55).toFixed(2));
+        const isRemote = distKm > 1.0;
+
+        let overlay = '';
+        if (S.s4Mode === 'dup_popup') {
+          overlay = `
+            <div class="bounded-overlay"><div class="bounded-modal">
+              ${S.s4DupOutcome ? `
+                <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+                  <div style="width:52px;height:52px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:flex;align-items:center;justify-content:center;">${IC.check(26)}</div>
+                  <div style="font-size:15px;font-weight:800;">${S.s4DupOutcome === 'merged' ? 'Merged into Fire Alert #1042' : 'Created Separate New Alert #1050'}</div>
+                  <button type="button" class="ph-btn secondary" onclick="App.s4SetMode('near')">Back to Map</button>
+                </div>
+              ` : `
+                <div class="ph-box" style="background:var(--amber-soft);border-color:var(--amber-border);text-align:center;">
+                  <div style="color:var(--amber-dark);margin-bottom:4px;">${IC.fir(24)}</div>
+                  <div style="font-weight:800;font-size:13.5px;">${ar ? 'حريق · شارع التحرير · منذ 3 دقائق' : 'Fire • El-Tahrir St • 3 min ago'}</div>
+                  <div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:4px;">Matched: Open + Same Service + 100m/500m + 10m + Street</div>
+                </div>
+                <div style="text-align:center;font-size:14.5px;font-weight:800;">${ar ? 'هل هذه نفس المشكلة؟' : 'Is this the same problem?'}</div>
+                <button type="button" class="ph-btn" style="background:var(--emerald);" onclick="App.s4PickDup('merged')">${IC.check(16)}<span>${ar ? 'نعم، نفس المشكلة' : 'Yes, Same Problem'}</span></button>
+                <button type="button" class="ph-btn" style="background:var(--cobalt);" onclick="App.s4PickDup('new')">${IC.plus(16)}<span>${ar ? 'لا، حادث مختلف' : 'No, Different'}</span></button>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);">
+                  <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ink);">
+                    ${S.s4DupPaused ? 'PAUSED' : `Auto-merge: ${S.s4DupTimer}s`}
+                    <span style="display:block;font-size:9.5px;color:var(--muted);font-weight:600;">(5s default in SRS · Admin configurable)</span>
+                  </div>
+                  <button type="button" style="border:1px solid var(--rule-strong);background:#FFFFFF;color:var(--ink);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" onclick="App.s4TogglePause()">
+                    ${S.s4DupPaused ? IC.play(12) : IC.pause(12)}<span>${S.s4DupPaused ? 'Resume' : 'Pause'}</span>
+                  </button>
+                </div>
+              `}
+            </div></div>
+          `;
+        } else if (S.s4Mode === 'auto_merge') {
+          overlay = `
+            <div class="bounded-overlay"><div class="bounded-modal" style="text-align:center;align-items:center;">
+              <div style="width:58px;height:58px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:flex;align-items:center;justify-content:center;">${IC.merge(28)}</div>
+              <div style="font-size:16px;font-weight:800;">${ar ? 'تم الدمج التلقائي في #1042' : 'Auto-Merged Into Alert #1042'}</div>
+              <div class="ph-box" style="font-size:12.5px;color:var(--ink-sec);">
+                ${ar
+                  ? 'بعد انتهاء المهلة بدون رد (5 ثواني افتراضيًا في الـ SRS أو عبر Free SMS)، تم دمج بلاغك مع بقاء درجة ثقتك الفردية واضحة للموظف.'
+                  : 'On timeout (5s default in SRS, configurable by Admin) or Free SMS, your report joins #1042 while keeping your individual caller score.'}
+              </div>
+              <button type="button" class="ph-btn" style="background:var(--ink);" onclick="App.s4SetMode('near')">Back to Map</button>
+            </div></div>
+          `;
+        }
+
+        const phone = citizenPhone({
+          slideNum: 4, barBg: '#1D4ED8', barColor: '#FFFFFF',
+          title: ar ? 'تحديد الموقع' : 'Pick Location',
+          overlay,
+          body: `
+            <input class="ph-input" value="${ar ? 'شارع التحرير، وسط البلد' : 'El-Tahrir St, Downtown'}" />
+
+            <div style="position:relative;height:260px;border-radius:16px;overflow:hidden;border:2px solid ${isRemote ? 'var(--amber)' : 'var(--cobalt-border)'};background:#E8F1FC;cursor:crosshair;" onclick="App.s4MapClick(event, this)">
+              <svg viewBox="0 0 340 260" style="width:100%;height:100%;display:block;pointer-events:none;">
+                <defs><pattern id="grid4" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(29,78,216,0.12)" stroke-width="1"/></pattern></defs>
+                <rect width="340" height="260" fill="url(#grid4)"/>
+                <path d="M0 130 L340 110" stroke="#FFFFFF" stroke-width="16"/>
+                <path d="M140 0 L160 260" stroke="#FFFFFF" stroke-width="13"/>
+                <path d="M0 202 L340 190" stroke="#FFFFFF" stroke-width="8" opacity="0.85"/>
+                ${isRemote ? `<line x1="66" y1="200" x2="${S.s4PinX}" y2="${S.s4PinY}" stroke="#C8760A" stroke-width="2.5" stroke-dasharray="6,4"/>` : ''}
+                <circle cx="66" cy="200" r="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="3"/>
+                <g transform="translate(${S.s4PinX}, ${S.s4PinY})">
+                  <circle r="22" fill="rgba(217,30,54,0.16)"/>
+                  <circle r="8" fill="#D91E36" stroke="#FFFFFF" stroke-width="3"/>
+                </g>
+              </svg>
+              <div style="position:absolute;top:10px;left:10px;background:#FFFFFF;padding:5px 10px;border-radius:8px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;border:1px solid var(--rule);pointer-events:none;">
+                Google Maps: El-Tahrir St
+              </div>
+              <div style="position:absolute;top:10px;right:10px;background:var(--ink);color:#FFFFFF;padding:4px 8px;border-radius:7px;font-family:var(--font-mono);font-size:10px;font-weight:700;pointer-events:none;">
+                Tap map to move pin
+              </div>
+              <div style="position:absolute;bottom:10px;left:10px;right:10px;padding:7px 10px;border-radius:10px;font-size:11px;font-weight:700;text-align:center;pointer-events:none;${isRemote ? 'background:var(--amber-soft);color:var(--amber-dark);border:1px solid var(--amber);' : 'background:var(--emerald-soft);color:var(--emerald-dark);border:1px solid var(--emerald);'}">
+                ${isRemote
+                  ? (ar ? `مبلّغ عن بُعد (${distKm} كم > 1 كم · Remote Reporter)` : `Remote Reporter Auto-Tag (${distKm} km > 1 km)`)
+                  : (ar ? `دبوس قريب (${Math.round(distKm * 1000)} م ≤ 1 كم)` : `Near Incident Pin (${Math.round(distKm * 1000)} m ≤ 1 km)`)}
+              </div>
+            </div>
+
+            <input class="ph-input" value="${S.s4Bldg}" oninput="App.s4SetBldg(this.value)" placeholder="Building / Floor / Apt / Landmark (Optional)" />
+
+            <button type="button" class="ph-btn" style="background:var(--emerald);margin-top:auto;" onclick="App.s4SetMode('dup_popup')">
+              ${IC.check(17)}<span>${ar ? 'تأكيد الموقع وفحص التكرار' : 'Confirm Location & Check Duplicates'}</span>
+            </button>
+          `,
+        });
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 5: MEMBER 05 — ASK AI & SAFETY FALLBACKS ===
+      function renderSlide5() {
+        const ar = S.lang === 'ar';
+        const legalSubtle = ar
+          ? 'يدعم 122 · 123 · 180 — البلاغات الكاذبة عليها مساءلة قانونية'
+          : 'Supports 122 · 123 · 180 — False reports carry legal penalties';
+
+        const buttonsHtml = [
+          ['input',   'Ask AI Input'],
+          ['loading', 'AI Loading (<4s)'],
+          ['result',  'AI Result (5s)'],
+          ['unsure',  'AI Unsure (2 Depts)'],
+          ['slow',    'AI Slow (Manual)'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s5Mode === id ? 'active' : ''}" onclick="App.s5SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 05 / 12 · Ask AI Triage',
+          color: 'violet',
+          title: 'Ask AI & Safety Fallbacks',
+          lead: 'Not sure who to call? Speak or snap a photo — AI routes it in under 4 seconds.',
+          points: [
+            { ico: IC.mic(17),    txt: '<strong>Easy Input:</strong> Natural voice (Egyptian Arabic or English), Photo, 10-second Video, or written Text.' },
+            { ico: IC.spark(17),  txt: '<strong>Fast Triage (&lt;4s):</strong> Picks the right department(s) and writes a clear short summary for dispatchers.' },
+            { ico: IC.clock(17),  txt: '<strong>5-Second Auto-Send:</strong> Sends automatically if user is incapacitated; pauses immediately when tapping <strong>Listen</strong> or <strong>Edit</strong>.' },
+            { ico: IC.shield(17), txt: '<strong>Two Safety Fallbacks:</strong> If unsure, picks <strong>both services</strong> + attaches original media. If &gt;4s or Skip, switches to manual buttons keeping all media.' },
+          ],
+          buttonsHtml,
+        });
+
+        let body = '';
+        let barBg = '#6D28D9';
+        let title = ar ? 'اسأل الذكاء الاصطناعي' : 'Ask AI';
+
+        if (S.s5Mode === 'input') {
+          body = `
+            <div style="border-radius:18px;background:linear-gradient(135deg,#D91E36 0%,#6D28D9 100%);color:#FFFFFF;padding:24px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">
+              <div style="width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">${IC.mic(30)}</div>
+              <div style="font-size:15px;font-weight:800;">${ar ? 'اضغط واتكلم بطبيعتك' : 'Tap & Speak Naturally'}</div>
+              <div style="font-size:11.5px;opacity:0.9;">${ar ? 'يفهم العامية المصرية والإنجليزية' : 'Understands Egyptian Arabic & English'}</div>
+              <div class="wave-bars" aria-hidden="true">
+                ${[0, 0.12, 0.24, 0.08, 0.2, 0.3, 0.14].map(d => `<span class="wave-bar" style="background:#FFFFFF;animation-delay:${d}s"></span>`).join('')}
+              </div>
+            </div>
+            <div class="ph-g3">
+              <div class="svc-card" style="min-height:70px;">${IC.cam(20)}<span>${ar ? 'صورة' : 'Photo'}</span></div>
+              <div class="svc-card" style="min-height:70px;">${IC.video(20)}<span>${ar ? 'فيديو 10ث' : '10s Video'}</span></div>
+              <div class="svc-card" style="min-height:70px;">${IC.text(20)}<span>${ar ? 'نص' : 'Write Text'}</span></div>
+            </div>
+            <button type="button" class="ph-btn" style="background:var(--emerald);margin-top:auto;" onclick="App.s5SetMode('result')">
+              ${IC.spark(17)}<span>${ar ? 'تحليل وإرسال للـ AI' : 'Analyze with Ask AI'}</span>
+            </button>
+          `;
+        } else if (S.s5Mode === 'loading') {
+          title = ar ? 'جاري التحليل (<4 ثواني)' : 'AI Analyzing (<4s)';
+          body = `
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;">
+              <div style="width:76px;height:76px;border-radius:50%;background:var(--violet-soft);border:3px solid var(--violet);color:var(--violet);display:flex;align-items:center;justify-content:center;">${IC.spark(34)}</div>
+              <div style="font-size:15.5px;font-weight:800;">${ar ? 'يحدد الجهة ويكتب الملخص...' : 'Selecting department & writing summary...'}</div>
+              <span class="tag-pill tag-violet" style="font-family:var(--font-mono);">Target: &lt; 4.0s (95% SLA)</span>
+            </div>
+            <button type="button" class="ph-btn secondary" onclick="App.s5SetMode('slow')">
+              ${IC.arrowR(16)}<span>${ar ? 'تخطي ← اختيار يدوي فورًا' : 'Skip → Pick Manually Now'}</span>
+            </button>
+          `;
+        } else if (S.s5Mode === 'slow') {
+          barBg = '#C8760A';
+          title = ar ? 'رجوع تلقائي لليدوي' : 'Manual Fallback';
+          body = `
+            <div class="ph-box" style="background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark);font-weight:700;">
+              ${ar ? 'الـ AI استغرق أكثر من 4 ثواني — تم التحويل لليدوي خلال ثانية واحدة.' : 'AI exceeded 4 seconds — switched to manual buttons within 1 second.'}
+            </div>
+            <div class="ph-box" style="background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark);font-weight:700;">
+              ${ar ? 'الصوت والصورة المسجلان محفوظان ومرفقان تلقائيًا (لن تعيد شيئًا).' : 'Recorded voice note & photo kept attached (zero redo).'}
+            </div>
+            <div class="ph-g3">
+              <button type="button" class="svc-card ${S.s5Svcs.includes('amb') ? 'on-amb' : ''}" onclick="App.s5ToggleSvc('amb')">${IC.amb(24)}<span>${ar ? 'إسعاف' : 'Ambulance'}</span></button>
+              <button type="button" class="svc-card ${S.s5Svcs.includes('pol') ? 'on-pol' : ''}" onclick="App.s5ToggleSvc('pol')">${IC.pol(24)}<span>${ar ? 'شرطة' : 'Police'}</span></button>
+              <button type="button" class="svc-card ${S.s5Svcs.includes('fir') ? 'on-fir' : ''}" onclick="App.s5ToggleSvc('fir')">${IC.fir(24)}<span>${ar ? 'مطافي' : 'Fire'}</span></button>
+            </div>
+            <button type="button" class="ph-btn" style="background:var(--crimson);margin-top:auto;" onclick="App.s5SendNow()">
+              ${IC.warn(17)}<span>${ar ? 'أرسل النجدة الآن' : 'SEND HELP NOW'}</span>
+            </button>
+          `;
+        } else {
+          const isUnsure = S.s5Mode === 'unsure';
+          title = ar ? 'مراجعة اختيار الـ AI' : 'AI Review';
+          body = `
+            ${isUnsure ? `
+              <div class="ph-box" style="background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark);font-weight:700;font-size:12px;">
+                ${ar ? 'الـ AI محتار بين جهتين ← اختار الجهتين معًا للأمان وأرفق الصوت والصورة الأصليين.' : 'AI unsure between 2 services → Picked BOTH for safety & attached original media.'}
+              </div>
+            ` : ''}
+
+            <div class="ph-g2">
+              <div class="ph-box" style="border:2px solid var(--emerald);background:var(--emerald-soft);color:var(--emerald-dark);font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;">
+                ${IC.fir(18)}<span>${ar ? 'مطافي' : 'Fire'}</span>
+              </div>
+              <div class="ph-box" style="border:2px solid ${isUnsure ? 'var(--emerald)' : 'var(--rule)'};background:${isUnsure ? 'var(--emerald-soft)' : 'var(--paper)'};color:${isUnsure ? 'var(--emerald-dark)' : 'var(--muted)'};font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;">
+                ${IC.amb(18)}<span>${ar ? 'إسعاف' : 'Ambulance'}</span>
+              </div>
+            </div>
+
+            <div class="ph-box" style="background:var(--violet-soft);border-color:var(--violet-border);">
+              <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--violet);margin-bottom:4px;">AI SUMMARY</div>
+              <div style="font-size:12.5px;font-weight:700;line-height:1.45;">
+                "${ar ? 'حادث سيارة مع تصاعد دخان وإصابة محتملة في شارع التحرير.' : 'Vehicle crash with rising smoke and possible injury on El-Tahrir St.'}"
+              </div>
+              <div style="font-size:11px;font-weight:700;color:var(--violet-dark);margin-top:6px;">
+                ${ar ? 'مرفق دائمًا: التسجيل الصوتي الأصلي + الصورة' : 'Always attached: Original voice note + photo'}
+              </div>
+            </div>
+
+            <div class="ph-box" style="text-align:center;font-weight:800;${S.s5Sent ? 'background:var(--emerald-soft);border-color:var(--emerald);color:var(--emerald-dark);' : S.s5Paused ? 'background:var(--cobalt-soft);border-color:var(--cobalt);color:var(--cobalt-dark);' : 'background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark);'}">
+              ${S.s5Sent
+                ? (ar ? 'تم إرسال البلاغ تلقائيًا للجهة' : 'Alert sent automatically to department')
+                : S.s5Paused
+                  ? (ar ? 'العداد متوقف مؤقتًا (أثناء الاستماع أو التعديل)' : 'Countdown PAUSED while Listening / Editing')
+                  : (ar ? `إرسال تلقائي خلال ${S.s5Countdown} ثواني...` : `Auto-sending in ${S.s5Countdown} seconds...`)}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:auto;">
+              <div class="ph-g2">
+                <button type="button" class="ph-btn" style="background:var(--emerald);" onclick="App.s5SendNow()">${IC.check(16)}<span>${ar ? 'تأكيد' : 'Confirm'}</span></button>
+                <button type="button" class="ph-btn secondary" onclick="App.s5PauseEdit()">${ar ? 'تعديل (إيقاف)' : 'Edit (Pause)'}</button>
+              </div>
+              <div class="ph-legal-subtle">${legalSubtle}</div>
+            </div>
+          `;
+        }
+
+        const phone = citizenPhone({ slideNum: 5, barBg, barColor: '#FFFFFF', title, body });
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 6: MEMBER 06 — OFFLINE FREE SMS & NO SIGNAL ===
+      function renderSlide6() {
+        const ar = S.lang === 'ar';
+        const buttonsHtml = [
+          ['android',  'Free SMS (Android)'],
+          ['iphone',   'Free SMS (iPhone)'],
+          ['queue',    'Saved Media Queue'],
+          ['nosignal', 'No Signal (Call)'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s6Mode === id ? 'active' : ''}" onclick="App.s6SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 06 / 12 · Offline Continuity',
+          color: 'amber',
+          title: 'Offline Free SMS & No Signal',
+          lead: 'Zero internet or zero mobile balance never stops a rescue request.',
+          points: [
+            { ico: IC.sms(17),     txt: '<strong>0 EGP Free SMS (SMPP):</strong> Zero-rated telecom short code (e.g., WE, Vodafone, Orange, e&) carries GPS, services, optional size &amp; User ID within 160 chars + confirmation SMS.' },
+            { ico: IC.shield(17),  txt: '<strong>Android vs. iPhone &amp; Privacy:</strong> Android sends automatically where allowed; iOS opens a ready 1-tap SMS. Never sends National ID or Passport over SMS (no TLS).' },
+            { ico: IC.cloud(17),   txt: '<strong>Saved Media Queue:</strong> Photos, videos &amp; voice notes stay saved locally across restarts and auto-upload to the same alert ID once internet returns.' },
+            { ico: IC.wifiOff(17), txt: '<strong>No Signal / No SIM:</strong> Shows direct call buttons for <strong>122 (Police)</strong>, <strong>123 (Ambulance)</strong>, and <strong>180 (Fire)</strong> over any available tower.' },
+          ],
+          buttonsHtml,
+        });
+
+        let barBg = '#C8760A';
+        let title = ar ? 'بدون نت — Free SMS' : 'Offline — Free SMS';
+        let signal = 'SMS';
+        let body = '';
+
+        if (S.s6Mode === 'nosignal') {
+          barBg = '#D91E36';
+          title = ar ? 'بدون شبكة أو شريحة' : 'No Signal / No SIM';
+          signal = '0 Bars';
+          body = `
+            <div class="ph-box" style="background:var(--crimson-soft);border-color:var(--crimson-border);color:var(--crimson-dark);text-align:center;font-weight:700;">
+              ${ar ? 'لا توجد شبكة محمول — اتصل بأرقام الطوارئ الرسمية فورًا عبر أي برج متاح:' : 'No mobile signal or SIM — dial official numbers directly over any available tower:'}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin:auto 0;">
+              <button type="button" class="ph-btn" style="min-height:56px;background:var(--cobalt);justify-content:space-between;padding:0 18px;" onclick="App.s6Dial('122 — Police')">
+                <span style="display:inline-flex;align-items:center;gap:10px;">${IC.phone(19)}<span>${ar ? '122 — الشرطة' : 'Call 122 — Police'}</span></span>${IC.pol(22)}
+              </button>
+              <button type="button" class="ph-btn" style="min-height:56px;background:var(--crimson);justify-content:space-between;padding:0 18px;" onclick="App.s6Dial('123 — Ambulance')">
+                <span style="display:inline-flex;align-items:center;gap:10px;">${IC.phone(19)}<span>${ar ? '123 — الإسعاف' : 'Call 123 — Ambulance'}</span></span>${IC.amb(22)}
+              </button>
+              <button type="button" class="ph-btn" style="min-height:56px;background:var(--amber);justify-content:space-between;padding:0 18px;" onclick="App.s6Dial('180 — Fire')">
+                <span style="display:inline-flex;align-items:center;gap:10px;">${IC.phone(19)}<span>${ar ? '180 — المطافي' : 'Call 180 — Fire'}</span></span>${IC.fir(22)}
+              </button>
+            </div>
+            ${S.s6Dialing ? `<div class="ph-box" style="background:var(--ink);color:#FFFFFF;text-align:center;font-family:var(--font-mono);font-size:12px;">DIALING ${S.s6Dialing}...</div>` : ''}
+          `;
+        } else if (S.s6Mode === 'queue') {
+          barBg = '#1D4ED8';
+          title = ar ? 'طابور الوسائط الأوفلاين' : 'Saved Media Queue';
+          signal = S.s6Synced ? '4G' : 'Offline';
+          body = `
+            <div class="ph-box" style="background:var(--cobalt-soft);border-color:var(--cobalt-border);color:var(--cobalt-dark);font-weight:700;">
+              ${ar ? 'بلاغ الـ Free SMS #1042 وصل بالفعل. الوسائط محفوظة محليًا وتترفع تلقائيًا فور عودة النت:' : 'Free SMS alert #1042 already arrived. Media stays saved locally until internet returns:'}
+            </div>
+            <div class="ph-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;font-weight:700;">
+                <span>scene_1.jpg (340 KB)</span>
+                <span style="color:${S.s6Synced ? 'var(--emerald)' : 'var(--amber)'};">${S.s6Synced ? 'UPLOADED' : 'QUEUED'}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;font-weight:700;">
+                <span>voice_01.m4a (110 KB)</span>
+                <span style="color:${S.s6Synced ? 'var(--emerald)' : 'var(--amber)'};">${S.s6Synced ? 'UPLOADED' : 'QUEUED'}</span>
+              </div>
+              ${S.s6UploadPct > 0 ? `
+                <div style="height:8px;border-radius:99px;background:var(--surface-soft);overflow:hidden;">
+                  <div style="width:${S.s6UploadPct}%;height:100%;background:var(--emerald);transition:width 0.1s linear;"></div>
+                </div>
+              ` : ''}
+            </div>
+            <button type="button" class="ph-btn" style="background:${S.s6Synced ? 'var(--emerald)' : 'var(--ink)'};margin-top:auto;" onclick="App.s6Reconnect()">
+              ${IC.cloud(18)}<span>${S.s6Synced ? (ar ? 'تم رفع كل الوسائط على البلاغ #1042' : 'All Media Auto-Synced to #1042') : (ar ? 'محاكاة عودة النت (4G) ← رفع تلقائي' : 'Simulate 4G Reconnect → Auto-Upload')}</span>
+            </button>
+          `;
+        } else {
+          const isIOS = S.s6Mode === 'iphone';
+          body = `
+            <div class="ph-box" style="background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber-dark);font-weight:700;text-align:center;">
+              ${isIOS
+                ? (ar ? 'iPhone (iOS): يفتح رسالة SMS جاهزة للإرسال بضغطة واحدة (0 جنيه)' : 'iPhone (iOS): Opens pre-filled SMS composer for 1-tap send (0 EGP)')
+                : (ar ? 'Android: إرسال تلقائي عبر رقم مختصر مجاني (0 جنيه رصيد)' : 'Android: Sends automatically via Zero-Rated Short Code (0 EGP)')}
+            </div>
+            <div dir="ltr" style="border-radius:13px;background:#111318;color:#34D399;font-family:var(--font-mono);font-size:11.5px;padding:14px;line-height:1.6;">
+              TO: 19900 (FREE SHORT CODE)<br/>
+              GPS:30.0444,31.2357|SVC:FIR+AMB|SZ:BIG|UID:8421<br/>
+              <span style="color:#94A3B8;">[47 / 160 chars · No National ID / Passport]</span>
+            </div>
+            <div class="ph-box" style="background:var(--emerald-soft);border-color:var(--emerald-border);color:var(--emerald-dark);font-weight:700;text-align:center;">
+              ${ar ? 'SMS تأكيد: تم استلام البلاغ #1042 وإبلاغ الجهة' : 'Confirmation SMS: Alert #1042 Received by Dispatch'}
+            </div>
+            <button type="button" class="ph-btn" style="background:var(--ink);margin-top:auto;" onclick="App.s6SetMode('queue')">
+              ${IC.cloud(17)}<span>${ar ? 'عرض طابور الصور الأوفلاين ←' : 'View Saved Media Queue →'}</span>
+            </button>
+          `;
+        }
+
+        const phone = citizenPhone({ slideNum: 6, barBg, barColor: '#FFFFFF', title, signal, body });
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 7: MEMBER 07 — LIVE STATUS, NEW INFO & SMART CANCEL ===
+      function renderSlide7() {
+        const ar = S.lang === 'ar';
+        const buttonsHtml = [
+          ['live',          'Live Status'],
+          ['cancel_shared', 'Cancel: Shared Alert'],
+          ['cancel_sent',   'Cancel: Help Sent'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s7Mode === id ? 'active' : ''}" onclick="App.s7SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 07 / 12 · Tracking & Updates',
+          color: 'emerald',
+          title: 'Live Status, NEW INFO & Smart Cancel',
+          lead: 'Clear milestones without exposing vehicle GPS, plus live updates and safe cancel.',
+          points: [
+            { ico: IC.lock(17),   txt: '<strong>Re-Open Protection:</strong> Re-opening LocalAlert while an alert is open returns straight here to prevent accidental duplicates.' },
+            { ico: IC.check(17),  txt: '<strong>3-Step Progress:</strong> Sent → Seen by Dept → Help On The Way. Auto-updates if another department joins (never exposes emergency vehicle GPS).' },
+            { ico: IC.bell(17),   txt: '<strong>Send NEW INFO Anytime:</strong> Attach extra Photo/Video, Voice, or Text while waiting → pushes a glowing <strong>NEW INFO</strong> banner to the Console within 2 seconds.' },
+            { ico: IC.shield(17), txt: '<strong>Smart Cancel:</strong> On a shared alert, removes <strong>ONLY your report</strong> (keeps it open for others). If help is already sent, asks a quick safety check first.' },
+          ],
+          buttonsHtml,
+        });
+
+        let overlay = '';
+        if (S.s7Mode === 'cancel_shared') {
+          overlay = `
+            <div class="bounded-overlay"><div class="bounded-modal">
+              <span class="tag-pill tag-cobalt" style="align-self:flex-start;">${IC.users(14)}<span>Shared Alert (3 Callers)</span></span>
+              <div style="font-size:15px;font-weight:800;line-height:1.45;">
+                ${ar ? '2 مبلّغين آخرين على نفس الحادث. الإلغاء سيحذف <strong>بلاغك أنت فقط</strong> ويبقى الحادث مفتوحًا للآخرين.' : '2 other callers reported this incident. Canceling removes <strong>ONLY your report</strong> — the incident stays open for everyone else.'}
+              </div>
+              <button type="button" class="ph-btn" style="background:var(--crimson);" onclick="App.s7ConfirmCancel('Removed only your report — #1042 remains open for other callers.')">Remove Only My Report</button>
+              <button type="button" class="ph-btn secondary" onclick="App.s7SetMode('live')">Back to Live Status</button>
+            </div></div>
+          `;
+        } else if (S.s7Mode === 'cancel_sent') {
+          overlay = `
+            <div class="bounded-overlay"><div class="bounded-modal">
+              <span class="tag-pill tag-low" style="align-self:flex-start;">${IC.warn(14)}<span>Quick Safety Check</span></span>
+              <div style="font-size:15px;font-weight:800;line-height:1.45;">
+                ${ar ? 'المساعدة في الطريق إليك بالفعل! هل أنت متأكد أنك بأمان وتريد إلغاء البلاغ؟' : 'Help is already on the way! Are you sure you are safe and want to cancel?'}
+              </div>
+              <button type="button" class="ph-btn" style="background:var(--crimson);" onclick="App.s7ConfirmCancel('Safety check confirmed — report canceled.')">Yes, I Am Safe — Cancel</button>
+              <button type="button" class="ph-btn" style="background:var(--emerald);" onclick="App.s7SetMode('live')">Keep Help Coming</button>
+            </div></div>
+          `;
+        }
+
+        const phone = citizenPhone({
+          slideNum: 7, barBg: '#0B875B', barColor: '#FFFFFF',
+          title: ar ? 'متابعة البلاغ #1042' : 'Live Status #1042',
+          overlay,
+          body: `
+            <div class="ph-box" style="text-align:center;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;">
+              ${IC.lock(14)}<span>${ar ? 'إعادة فتح التطبيق ترجعك هنا مباشرة طالما البلاغ مفتوح' : 'Re-opening app returns straight here while open'}</span>
+            </div>
+
+            <div class="stepper">
+              <div class="step-col"><div class="step-dot done">${IC.check(13)}</div><div class="step-lbl">${ar ? 'تم الإرسال' : 'Sent'}</div></div>
+              <div class="step-line ${S.s7Step >= 2 ? 'done' : ''}"></div>
+              <div class="step-col"><div class="step-dot ${S.s7Step >= 2 ? 'done' : ''}">${S.s7Step >= 2 ? IC.check(13) : '2'}</div><div class="step-lbl">${ar ? 'تمت المشاهدة' : 'Seen'}</div></div>
+              <div class="step-line ${S.s7Step >= 3 ? 'done' : ''}"></div>
+              <div class="step-col"><div class="step-dot ${S.s7Step >= 3 ? 'live' : ''}">3</div><div class="step-lbl">${ar ? 'في الطريق' : 'On The Way'}</div></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+              <span class="tag-pill tag-med">${IC.fir(14)}<span>Fire</span></span>
+              <span class="tag-pill tag-low">${IC.amb(14)}<span>Ambulance</span></span>
+              <span class="tag-pill tag-cobalt">${IC.pol(14)}<span>Police (Added)</span></span>
+            </div>
+
+            <div class="ph-box" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:11.5px;font-weight:800;">${ar ? 'أضف تفاصيل جديدة (ترسل NEW INFO فورًا):' : 'Send extra info (pushes NEW INFO immediately):'}</div>
+              <div class="ph-g3">
+                <button type="button" class="opt-pill" onclick="App.s7PushInfo('Photo')">${IC.cam(14)}<span>Photo</span></button>
+                <button type="button" class="opt-pill" onclick="App.s7PushInfo('Voice Note')">${IC.mic(14)}<span>Voice</span></button>
+                <button type="button" class="opt-pill" onclick="App.s7PushInfo('Text Note')">${IC.text(14)}<span>Text</span></button>
+              </div>
+              ${S.s7LastInfo ? `
+                <div style="font-size:11.5px;font-weight:700;color:var(--emerald-dark);text-align:center;">
+                  ${IC.check(13)} Pushed ${S.s7LastInfo} → Dept NEW INFO banner lit!
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="font-size:11px;text-align:center;color:var(--muted);font-weight:600;">
+              ${ar ? 'لا يتم عرض موقع GPS لسيارة الطوارئ لحماية خصوصية المسار.' : 'Emergency vehicle GPS is never exposed to citizens.'}
+            </div>
+
+            <button type="button" class="ph-btn secondary" style="color:var(--crimson-dark);border-color:var(--crimson-border);background:var(--crimson-soft);margin-top:auto;" onclick="App.s7SetMode('cancel_shared')">
+              ${IC.x(16)}<span>${ar ? 'إلغاء بلاغي' : 'Cancel My Alert'}</span>
+            </button>
+          `,
+        });
+
+        // Mini Synced Dept Strip beside the phone
+        const syncCard = `
+          <div style="width:270px;background:var(--surface);border:1.5px solid var(--rule-strong);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:12px;">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;">
+              <span>LIVE SYNC</span>
+              <span style="color:var(--emerald);">● WEBSOCKET</span>
+            </div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:800;">Department #1042</div>
+            <div class="ph-box" style="${S.s7NewInfoCount > 0 ? 'background:var(--amber-soft);border-color:var(--amber);color:var(--amber-dark);font-weight:700;' : 'font-weight:600;color:var(--muted);'}">
+              ${S.s7NewInfoCount > 0 ? `NEW INFO (+${S.s7NewInfoCount}): ${S.s7LastInfo} received in <2s!` : 'Waiting for citizen NEW INFO updates...'}
+            </div>
+            <div style="font-size:12px;color:var(--muted);font-weight:600;">Test status push from department:</div>
+            <button type="button" class="dept-btn" onclick="App.s7SetStep(2)">Set: Seen by Dept</button>
+            <button type="button" class="dept-btn primary" onclick="App.s7SetStep(3)">Set: Help On The Way</button>
+          </div>
+        `;
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${phone}${syncCard}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 8: MEMBER 08 — 3-PANE MASTER-DETAIL DEPARTMENT OPERATIONS CONSOLE ===
+      function renderSlide8() {
+        const inc = S.incidents.find(i => i.id === S.selectedIncId) || S.incidents[0];
+        if (!inc.callers.some(c => c.id === S.selectedCallerId)) {
+          S.selectedCallerId = inc.callers[0]?.id || null;
+        }
+        const activeCaller = inc.callers.find(c => c.id === S.selectedCallerId) || inc.callers[0];
+
+        // Compute Problem Size Votes for selected incident
+        const votes = { big: 0, few: 0, one: 0, unspecified: 0 };
+        inc.callers.forEach(c => {
+          if (c.size === 'big') votes.big++;
+          else if (c.size === 'few') votes.few++;
+          else if (c.size === '1') votes.one++;
+          else votes.unspecified++;
+        });
+
+        const scenarioBtns = [
+          ['multi',       'Multi-Incident View'],
+          ['new_info',    'New Info Alert'],
+          ['low_trust',   'Low-Trust Caller'],
+          ['add_dept',    'Add Another Dept'],
+          ['merge_split', 'Merge / Split'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s8Scenario === id ? 'active' : ''}" style="height:38px;padding:0 13px;font-size:13.5px;" onclick="App.s8SetScenario('${id}')">${lbl}</button>
+        `).join('');
+
+        // Left Sidebar: Active Incidents List
+        const leftListHtml = S.incidents.map(item => {
+          const isSel = item.id === inc.id;
+          const scores = item.callers.map(c => calcCallerScore(c).score);
+          const minScore = Math.min(...scores);
+          const hasLow = minScore < 40;
+          const svcsLbl = item.svcs.map(s => s === 'fir' ? 'Fire' : s === 'amb' ? 'Ambulance' : 'Police').join(' + ');
+
+          return `
+            <button type="button" class="inc-item ${isSel ? 'active' : ''}" onclick="App.s8SelectIncident(${item.id})">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span style="font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--ink);">#${item.id} · ${svcsLbl}</span>
+                ${item.hasNewInfo && !item.newInfoSeen ? `<span class="tag-new">NEW INFO</span>` : ''}
+              </div>
+              <div style="font-size:13px;font-weight:600;color:var(--ink-sec);display:flex;align-items:center;gap:5px;">
+                ${IC.pin(13)}<span>${item.street}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span class="tag-pill tag-cobalt" style="font-size:11px;padding:2px 8px;">${item.callers.length} ${item.callers.length === 1 ? 'Caller' : 'Callers'}</span>
+                <span class="tag-pill ${item.status === 'Closed' ? 'tag-paper' : item.status === 'Help On The Way' ? 'tag-high' : 'tag-med'}" style="font-size:11px;padding:2px 8px;">${item.status}</span>
+                ${hasLow ? `<span class="tag-pill tag-low" style="font-size:11px;padding:2px 8px;">LOW TRUST</span>` : ''}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Right Pane: Individual Callers List + Personal Inspector
+        const callersListHtml = inc.callers.map((c, idx) => {
+          const st = calcCallerScore(c);
+          const isSel = activeCaller && c.id === activeCaller.id;
+          return `
+            <button type="button" class="caller-row ${isSel ? 'active' : ''}" onclick="App.s8SelectCaller('${c.id}')">
+              <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--ink);color:#FFFFFF;">#${idx + 1}</span>
+                  <span style="font-size:14px;font-weight:800;color:var(--ink);">${c.name}</span>
+                  ${c.isNew ? `<span class="tag-new">NEW</span>` : ''}
+                </div>
+                <div style="font-size:11.5px;font-weight:600;color:var(--muted);">
+                  ${c.remote ? 'Remote (>1km)' : 'Nearby (≤1km)'} · ${c.pastFakes === 0 ? 'Clean history' : `${c.pastFakes} Past Fake`}
+                </div>
+              </div>
+              <span class="tag-pill ${st.tagClass}" style="font-family:var(--font-mono);font-size:12px;">
+                ${st.score}/100 ${st.tier}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        let inspectorHtml = '';
+        if (activeCaller) {
+          const st = calcCallerScore(activeCaller);
+          const hTerm = st.H >= 0 ? `+ H:+${st.H}` : `- H:${Math.abs(st.H)}`;
+          inspectorHtml = `
+            <div class="inspector-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.04em;">PERSONAL CALLER INSPECTOR</div>
+                <span class="tag-pill ${st.tagClass}" style="font-family:var(--font-mono);font-size:11.5px;">${st.score} / 100 ${st.tier}</span>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <div style="font-family:var(--font-display);font-size:18px;font-weight:800;">${activeCaller.name}</div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-sec);">${activeCaller.phone}</div>
+              </div>
+
+              <!-- Per-Caller Exact Breakdown: clamp(V + P + L + H, 0, 100) -->
+              <div style="padding:9px 11px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt-dark);">
+                clamp(V:${activeCaller.V > 0 ? '+' + activeCaller.V : 0} + P:${activeCaller.P > 0 ? '+' + activeCaller.P : 0} + L:${activeCaller.L > 0 ? '+' + activeCaller.L : 0} ${hTerm}) = ${st.score}/100
+              </div>
+
+              <div style="font-size:12.5px;color:var(--ink-sec);line-height:1.45;">
+                <strong>Proof:</strong> ${activeCaller.proofLabel}<br/>
+                <strong>Note:</strong> "${activeCaller.note}"
+              </div>
+
+              <!-- Direct Per-Caller Actions -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px;">
+                <button type="button" class="dept-btn" onclick="App.s8CallCaller()">${IC.phone(14)}<span>Call Caller</span></button>
+                <button type="button" class="dept-btn" onclick="App.s8SplitCaller()" ${inc.callers.length <= 1 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>${IC.split(14)}<span>Split to New Card</span></button>
+                <button type="button" class="dept-btn danger" style="grid-column:span 2;" onclick="App.s8MarkCallerFake()">
+                  ${IC.flag(14)}<span>Mark ${activeCaller.name} as Fake (-25 H · No Ban)</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // Notify Another Dept Modal
+        const notifyModal = S.s8Modal === 'notify' ? `
+          <div class="bounded-overlay"><div class="bounded-modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:17px;">+ Notify Another Department (#${inc.id})</strong>
+              <button type="button" style="border:none;background:none;cursor:pointer;" onclick="App.s8CloseModal()">${IC.x(18)}</button>
+            </div>
+            <div style="font-size:13.5px;color:var(--ink-sec);line-height:1.45;">
+              Forwards this exact incident card (map, callers, proof &amp; scores) and updates all citizens' Live Status screens — <strong>no in-app chat</strong>.
+            </div>
+            <div class="ph-g3">
+              <button type="button" class="svc-card" onclick="App.s8AddDept('pol', 'Police')">${IC.pol(22)}<span>Police</span></button>
+              <button type="button" class="svc-card" onclick="App.s8AddDept('amb', 'Ambulance')">${IC.amb(22)}<span>Ambulance</span></button>
+              <button type="button" class="svc-card" onclick="App.s8AddDept('fir', 'Fire')">${IC.fir(22)}<span>Fire</span></button>
+            </div>
+          </div></div>
+        ` : '';
+
+        const has1043 = S.incidents.some(x => x.id === 1043) && inc.id === 1042;
+
+        return `
+          <div class="console-slide-wrap">
+            <!-- Compact Top Speaker Strip -->
+            <div class="console-speaker-strip">
+              <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+                <span class="eyebrow emerald">Member 08 / 12 · Department Console</span>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;white-space:nowrap;">3-Pane Operations Console</div>
+                <span style="font-size:14.5px;color:var(--muted);font-weight:500;">Pick any incident on the left · inspect each caller's own Trust Score, Split, or Mark Fake on the right.</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-shrink:0;">${scenarioBtns}</div>
+            </div>
+
+            <!-- Full-Width 3-Pane Master-Detail Console -->
+            <div class="console-3pane">
+              ${notifyModal}
+
+              <div class="console-topbar">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="font-family:var(--font-display);font-size:16.5px;font-weight:800;">LocalAlert Operations Console</span>
+                  <span style="font-family:var(--font-mono);font-size:12px;color:#94A3B8;">NO IN-APP CHAT · PER-CALLER TRUST SCORING</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tag-pill" style="background:rgba(255,255,255,0.12);color:#FFFFFF;font-family:var(--font-mono);font-size:11.5px;">ACTIVE INCIDENTS: ${S.incidents.length}</span>
+                  <span class="tag-pill" style="background:var(--emerald);color:#FFFFFF;font-size:11.5px;">● LIVE SYNC</span>
+                </div>
+              </div>
+
+              <div class="console-grid">
+                <!-- PANE 1 (LEFT): ACTIVE INCIDENTS LIST -->
+                <div class="c-pane-left">
+                  <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0.05em;padding:2px 4px;">
+                    ACTIVE INCIDENTS (${S.incidents.length})
+                  </div>
+                  ${leftListHtml}
+                </div>
+
+                <!-- PANE 2 (CENTER — LARGEST): SELECTED INCIDENT WORKSPACE -->
+                <div class="c-pane-center">
+                  ${inc.hasNewInfo ? (
+                    !inc.newInfoSeen ? `
+                      <div class="new-info-banner">
+                        <span style="display:inline-flex;align-items:center;gap:8px;">${IC.bell(16)}<span>NEW INFO ADDED — Caller #2 (Sara K.) attached 1 Photo + Text Note</span></span>
+                        <button type="button" style="border:none;background:var(--amber-dark);color:#FFFFFF;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;" onclick="App.s8MarkNewSeen()">Mark Update Seen</button>
+                      </div>
+                    ` : `
+                      <div class="seen-banner">
+                        <span>${IC.check(15)} Latest NEW INFO update marked as seen.</span>
+                        <button type="button" style="border:1px solid var(--emerald);background:#FFFFFF;color:var(--emerald-dark);padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;" onclick="App.s8MarkNewSeen()">Show Banner Again</button>
+                      </div>
+                    `
+                  ) : ''}
+
+                  <div style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;flex:1;">
+                    <!-- Header + Size Votes -->
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                      <div>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                          <h2 style="margin:0;font-family:var(--font-display);font-size:26px;font-weight:800;">Incident #${inc.id}</h2>
+                          ${inc.svcs.map(s => s === 'fir'
+                            ? `<span class="tag-pill tag-med">${IC.fir(13)}<span>Fire</span></span>`
+                            : s === 'amb'
+                              ? `<span class="tag-pill tag-low">${IC.amb(13)}<span>Ambulance</span></span>`
+                              : `<span class="tag-pill tag-cobalt">${IC.pol(13)}<span>Police</span></span>`).join('')}
+                          <span class="tag-pill ${inc.status === 'Help On The Way' ? 'tag-high' : inc.status === 'Closed' ? 'tag-paper' : 'tag-cobalt'}">${inc.status}</span>
+                        </div>
+                        <div style="font-size:13.5px;color:var(--muted);font-weight:600;margin-top:4px;">
+                          ${inc.street} · ${inc.bldg}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Problem Size Votes Breakdown -->
+                    <div style="padding:10px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:13px;font-weight:700;">
+                      <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">SIZE VOTES:</span>
+                      <span style="color:var(--crimson-dark);">Big Crisis (${votes.big})</span>
+                      <span style="color:var(--amber-dark);">Few People (${votes.few})</span>
+                      <span style="color:var(--ink-sec);">1 Person (${votes.one})</span>
+                      <span style="color:var(--muted);">Unspecified (${votes.unspecified})</span>
+                    </div>
+
+                    <!-- Map + AI Summary -->
+                    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;flex:1;min-height:220px;">
+                      <div style="position:relative;border-radius:14px;overflow:hidden;border:1.5px solid var(--rule-strong);background:#E8F1FC;">
+                        <svg viewBox="0 0 360 220" style="width:100%;height:100%;display:block;">
+                          <defs><pattern id="grid8" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="rgba(29,78,216,0.12)" stroke-width="1"/></pattern></defs>
+                          <rect width="360" height="220" fill="url(#grid8)"/>
+                          <path d="M0 112 L360 94" stroke="#FFFFFF" stroke-width="15"/>
+                          <path d="M168 0 L192 220" stroke="#FFFFFF" stroke-width="12"/>
+                          <g transform="translate(${inc.pinX}, ${inc.pinY})">
+                            <circle r="24" fill="rgba(217,30,54,0.16)"/>
+                            <circle r="9" fill="#D91E36" stroke="#FFFFFF" stroke-width="3"/>
+                          </g>
+                          ${inc.callers.map((c, idx) => {
+                            const isSel = activeCaller && c.id === activeCaller.id;
+                            return `
+                              <g transform="translate(${c.px}, ${c.py})">
+                                <circle r="${isSel ? 13 : 10}" fill="${c.remote ? '#C8760A' : '#1D4ED8'}" stroke="#FFFFFF" stroke-width="2.5"/>
+                                <text x="0" y="4" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10" font-weight="700">${idx + 1}</text>
+                              </g>
+                            `;
+                          }).join('')}
+                        </svg>
+                        <div style="position:absolute;top:10px;left:10px;background:#FFFFFF;padding:4px 9px;border-radius:7px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;border:1px solid var(--rule);">
+                          Red: Incident Pin · Numbered: Callers
+                        </div>
+                      </div>
+
+                      <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div style="padding:14px;border-radius:14px;background:var(--violet-soft);border:1px solid var(--violet-border);flex:1;">
+                          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--violet);margin-bottom:6px;">AI / SMS INCIDENT SUMMARY</div>
+                          <div style="font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);">"${inc.summary}"</div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                          <div class="ph-box" style="padding:10px 6px;${inc.hasNewInfo && !inc.newInfoSeen ? 'border:2px solid var(--amber);background:var(--amber-soft);' : ''}">
+                            <div style="color:var(--ink);margin-bottom:3px;">${IC.cam(17)}</div>
+                            <div style="font-size:12px;font-weight:800;">Photos (${inc.callers.filter(c => c.P === 30).length})</div>
+                          </div>
+                          <div class="ph-box" style="padding:10px 6px;">
+                            <div style="color:var(--ink);margin-bottom:3px;">${IC.mic(17)}</div>
+                            <div style="font-size:12px;font-weight:800;">Voice (${inc.callers.filter(c => c.P >= 15).length})</div>
+                          </div>
+                          <div class="ph-box" style="padding:10px 6px;${inc.hasNewInfo && !inc.newInfoSeen ? 'border:2px solid var(--amber);background:var(--amber-soft);' : ''}">
+                            <div style="color:var(--ink);margin-bottom:3px;">${IC.text(17)}</div>
+                            <div style="font-size:12px;font-weight:800;">Notes (${inc.callers.filter(c => c.P > 0).length})</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Incident-Level Actions Bar -->
+                    <div style="padding-top:12px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:9px;">
+                      <button type="button" class="dept-btn primary" onclick="App.s8MarkHelpSent()">${IC.check(15)}<span>Mark Help Sent</span></button>
+                      <button type="button" class="dept-btn" onclick="App.s8OpenNotify()">${IC.plus(15)}<span>+ Notify Dept</span></button>
+                      ${has1043 ? `
+                        <button type="button" class="dept-btn" style="border-color:var(--cobalt);color:var(--cobalt-dark);background:var(--cobalt-soft);" onclick="App.s8Merge1043()">${IC.merge(15)}<span>Merge Nearby #1043</span></button>
+                      ` : ''}
+                      <button type="button" class="dept-btn" style="margin-left:auto;" onclick="App.s8CloseIncident()">${IC.lock(15)}<span>Close / Resolved</span></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANE 3 (RIGHT): INDIVIDUAL CALLERS + PERSONAL INSPECTOR -->
+                <div class="c-pane-right">
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 2px;">
+                    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:0.05em;">INDIVIDUAL CALLERS (${inc.callers.length})</span>
+                    <span style="font-size:11.5px;font-weight:700;color:var(--cobalt);">Click to inspect</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    ${callersListHtml}
+                  </div>
+                  ${inspectorHtml}
+                </div>
+              </div>
+
+              <div class="bounded-toast" id="toast-s8" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 9: MEMBER 09 — PER-CALLER TRUST SCORE & ANTI-ABUSE (AFTER CONSOLE) ===
+      function renderSlide9() {
+        const s = S.sim;
+        const raw = s.V + s.P + s.L + s.H;
+        const score = Math.max(0, Math.min(100, raw));
+        const tier = score >= 70 ? 'HIGH TRUST' : score >= 40 ? 'MEDIUM TRUST' : 'LOW TRUST';
+        const color = score >= 70 ? '#0B875B' : score >= 40 ? '#C8760A' : '#D91E36';
+        const tagClass = score >= 70 ? 'tag-high' : score >= 40 ? 'tag-med' : 'tag-low';
+
+        const r = 68;
+        const circ = 2 * Math.PI * r;
+        const offset = circ - (score / 100) * circ;
+        const hExpr = s.H >= 0 ? `+ ${s.H}` : `- ${Math.abs(s.H)}`;
+
+        const buttonsHtml = [
+          ['high',   'High Trust (100)'],
+          ['medium', 'Medium Trust (50)'],
+          ['low',    'Low Trust (0/100)'],
+          ['danger', 'DANGER Alert (60)'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s9Preset === id ? 'active' : ''}" onclick="App.s9Preset('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 09 / 12 · Per-Caller Trust Model',
+          color: 'cobalt',
+          title: 'Per-Caller Trust Score & Anti-Abuse',
+          lead: 'Every individual caller gets their own 0–100 score — never mixed with other callers.',
+          points: [
+            { ico: IC.user(17),   txt: '<strong>Per-Caller Formula:</strong> <code>clamp(V + P + L + H, 0, 100)</code> scores each citizen independently so dispatchers immediately spot who is reliable inside a merged incident.' },
+            { ico: IC.sliders(17),txt: '<strong>4 Personal Factors:</strong> Verification <code>V (+35/+10)</code> · Proof <code>P (+30/+15/0)</code> · Location <code>L (+20/0)</code> · Personal History <code>H (+15 / -25 per fake)</code>.' },
+            { ico: IC.shield(17), txt: '<strong>No Permanent Banning:</strong> Repeat fake callers are never blocked from real future emergencies — their solo alerts arrive flagged <strong>Low Trust (0–39)</strong> and all proof stays optional.' },
+            { ico: IC.flag(17),   txt: '<strong>Targeted Penalty:</strong> Marking a caller fake deducts <strong>-25</strong> from <em>that</em> person\'s history (or Device ID for DANGER alerts) without harming honest callers on the same card.' },
+          ],
+          buttonsHtml,
+        });
+
+        const simulator = `
+          <div class="panel-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--rule);">
+              <div style="display:flex;align-items:center;gap:24px;">
+                <svg width="164" height="164" viewBox="0 0 164 164">
+                  <circle cx="82" cy="82" r="${r}" fill="none" stroke="#EFEDE6" stroke-width="14"/>
+                  <circle cx="82" cy="82" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round"
+                    stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 82 82)" style="transition:stroke-dashoffset 0.25s ease, stroke 0.25s ease;"/>
+                  <text x="82" y="79" text-anchor="middle" font-family="Bricolage Grotesque" font-size="40" font-weight="800" fill="#111318">${score}</text>
+                  <text x="82" y="102" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#5A6070">/ 100</text>
+                </svg>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <span class="tag-pill ${tagClass}" style="align-self:flex-start;font-family:var(--font-mono);font-size:13.5px;">${tier}</span>
+                  <div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--ink);">
+                    clamp(${s.V} + ${s.P} + ${s.L} ${hExpr}, 0, 100) = ${score}
+                  </div>
+                  <div style="font-size:14px;color:var(--muted);font-weight:600;">
+                    High: 70–100 · Medium: 40–69 · Low: 0–39 (Never Banned)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div>
+                <div class="factor-head"><span>V — Verification</span><span style="font-family:var(--font-mono);color:var(--ink);">+${s.V}</span></div>
+                <select class="factor-select" onchange="App.s9Factor('V', this.value)">
+                  <option value="35" ${s.V === 35 ? 'selected' : ''}>Verified Account (+35)</option>
+                  <option value="10" ${s.V === 10 ? 'selected' : ''}>Unregistered DANGER Alert (+10)</option>
+                </select>
+              </div>
+              <div>
+                <div class="factor-head"><span>P — Attached Proof</span><span style="font-family:var(--font-mono);color:var(--ink);">+${s.P}</span></div>
+                <select class="factor-select" onchange="App.s9Factor('P', this.value)">
+                  <option value="30" ${s.P === 30 ? 'selected' : ''}>Photo or Video (+30)</option>
+                  <option value="15" ${s.P === 15 ? 'selected' : ''}>Voice or Text Only (+15)</option>
+                  <option value="0"  ${s.P === 0  ? 'selected' : ''}>No Proof — Optional (0)</option>
+                </select>
+              </div>
+              <div>
+                <div class="factor-head"><span>L — Location Proximity</span><span style="font-family:var(--font-mono);color:var(--ink);">+${s.L}</span></div>
+                <select class="factor-select" onchange="App.s9Factor('L', this.value)">
+                  <option value="20" ${s.L === 20 ? 'selected' : ''}>Within 1 km of Pin (+20)</option>
+                  <option value="0"  ${s.L === 0  ? 'selected' : ''}>Remote Reporter &gt;1 km (0)</option>
+                </select>
+              </div>
+              <div>
+                <div class="factor-head"><span>H — Personal History</span><span style="font-family:var(--font-mono);color:${s.H < 0 ? 'var(--crimson)' : 'var(--ink)'};">${s.H >= 0 ? '+' + s.H : s.H}</span></div>
+                <select class="factor-select" onchange="App.s9Factor('H', this.value)">
+                  <option value="15"  ${s.H === 15  ? 'selected' : ''}>Clean Personal History (+15)</option>
+                  <option value="-25" ${s.H === -25 ? 'selected' : ''}>1 Past False Report (-25)</option>
+                  <option value="-50" ${s.H === -50 ? 'selected' : ''}>2 Past False Reports (-50)</option>
+                  <option value="-75" ${s.H === -75 ? 'selected' : ''}>3+ Past False Reports (-75)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="padding:14px 16px;border-radius:14px;background:var(--emerald-soft);border:1px solid var(--emerald-border);color:var(--emerald-dark);font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:10px;">
+              ${IC.shield(18)}<span>Why Per-Caller? Dispatchers immediately distinguish a 100/100 verified eyewitness from a 30/100 repeat-fake caller inside the same incident.</span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${simulator}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 10: MEMBER 10 — ADMIN SETTINGS, ROUTING & SECURITY ===
+      function renderSlide10() {
+        const buttonsHtml = [
+          ['settings', 'System Settings'],
+          ['log',      'Activity Log'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="demo-btn ${S.s10Mode === id ? 'active' : ''}" onclick="App.s10SetMode('${id}')">${lbl}</button>
+        `).join('');
+
+        const left = speakerCard({
+          badge: 'Member 10 / 12 · Admin & Security',
+          color: 'amber',
+          title: 'Admin Settings, Routing & Security',
+          lead: 'Geographic routing, zero-code settings, strict encryption, and full audit logs.',
+          points: [
+            { ico: IC.pin(17),     txt: '<strong>Geo-Routing &amp; Staff Accounts:</strong> Routes every alert to the operations center covering the incident pin; admins manage department staff accounts so each agency sees only its own service incidents.' },
+            { ico: IC.sliders(17), txt: '<strong>Zero-Code Settings:</strong> Authorized admins update duplicate radii, time windows, AI timeout, auto-send/merge timers, rate limits, coverage areas &amp; Trust weights without code deploys.' },
+            { ico: IC.lock(17),    txt: '<strong>Encryption &amp; Limits:</strong> AES-256 at rest, TLS 1.2+ in transit, OTP expires in <strong>5 min (max 3 tries)</strong>, <strong>30-min</strong> console timeout, <strong>5 alerts/hr</strong> &amp; 1 DANGER/Device.' },
+            { ico: IC.shield(17),  txt: '<strong>Privacy Law &amp; Audit Log:</strong> Follows Law No. 151/2020 (data retention &amp; restricted staff access) + timestamped log of every alert, phone view, Fake mark &amp; admin edit.' },
+          ],
+          buttonsHtml,
+        });
+
+        const a = S.admin;
+        const right = S.s10Mode === 'settings' ? `
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:14px;">
+              <div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Live Admin Settings</div>
+                <div style="font-size:14px;color:var(--muted);">Changes apply immediately without code redeployment (NFR-23)</div>
+              </div>
+              <span class="tag-pill tag-high">ADMIN AUTHENTICATED</span>
+            </div>
+
+            ${[
+              ['normRad',   'Normal Duplicate Radius',         a.normRad + ' m',   50, 300, 10],
+              ['fireRad',   'Fire & Highway Duplicate Radius', a.fireRad + ' m',  200, 1000, 50],
+              ['dupWin',    'Duplicate Time Window',           a.dupWin + ' min',   5, 30, 1],
+              ['aiTimeout', 'Ask AI Max Timeout',              a.aiTimeout + ' s',  2, 8, 1],
+              ['autoSend',  'Auto-Send / Auto-Merge Timer',    a.autoSend + ' s',   3, 15, 1],
+            ].map(([k, lbl, val, min, max, step]) => `
+              <div>
+                <div class="factor-head">
+                  <span style="font-size:15px;color:var(--ink);">${lbl}</span>
+                  <span style="font-family:var(--font-mono);font-size:15px;color:var(--cobalt);">${val}</span>
+                </div>
+                <input type="range" min="${min}" max="${max}" step="${step}" value="${a[k]}" style="width:100%;accent-color:#111318;cursor:pointer;" oninput="App.s10Slide('${k}', this.value)" />
+              </div>
+            `).join('')}
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px;border-top:1px solid var(--rule);">
+              <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--emerald-dark);">AES-256</div><div style="font-size:11.5px;color:var(--muted);">At Rest</div></div>
+              <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--cobalt-dark);">TLS 1.2+</div><div style="font-size:11.5px;color:var(--muted);">In Transit</div></div>
+              <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--amber-dark);">5/hr · 30m</div><div style="font-size:11.5px;color:var(--muted);">Rate &amp; Session</div></div>
+            </div>
+          </div>
+        ` : `
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:14px;">
+              <div>
+                <div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Live Timestamped Audit Log</div>
+                <div style="font-size:14px;color:var(--muted);">Synced live with actions from Slides 2–9 (FR-51)</div>
+              </div>
+              <span class="tag-pill tag-cobalt" style="font-family:var(--font-mono);">${S.audit.length} EVENTS</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;max-height:460px;overflow-y:auto;">
+              ${S.audit.map(e => `
+                <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;background:var(--paper);border:1px solid var(--rule);font-size:13.5px;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;">${e.ts}</span>
+                  <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--ink);color:#FFFFFF;flex-shrink:0;">${e.tag}</span>
+                  <span style="font-weight:600;color:var(--ink);">${e.msg}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="split-interactive">
+            ${left}
+            <div class="demo-stage">${right}</div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 11: MEMBER 11 — NON-FUNCTIONAL REQUIREMENTS & SLAS ===
+      function renderSlide11() {
+        return `
+          <div class="exec-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <span class="eyebrow cobalt">Member 11 / 12 · Non-Functional Requirements (SRS 3.2)</span>
+                <h1 style="margin:12px 0 0;font-family:var(--font-display);font-size:54px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;">
+                  Engineered for Emergency Speed &amp; Scale.
+                </h1>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:14px;color:var(--muted);text-align:right;">
+                MEASURABLE SLAs<br/><strong style="color:var(--ink);">NFR-01 THROUGH NFR-23</strong>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
+              <div class="bento-card" style="border-top:4px solid var(--crimson);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--crimson-dark);">01 · PERFORMANCE</span>
+                  ${IC.clock(20)}
+                </div>
+                <div style="padding:12px 0;">
+                  <div class="kpi-num">&lt; 2s</div>
+                  <div class="kpi-lbl">95% of Actions &amp; WebSocket Updates</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div><strong>&lt; 3s</strong> cold app launch to first screen.</div>
+                  <div><strong>&lt; 4s</strong> Ask AI response (95% of requests).</div>
+                  <div>Main alert details send <strong>before</strong> compressed media (Photo <strong>&lt; 500 KB</strong>, Video <strong>&lt; 5 MB</strong>).</div>
+                </div>
+              </div>
+
+              <div class="bento-card" style="border-top:4px solid var(--emerald);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--emerald-dark);">02 · RELIABILITY</span>
+                  ${IC.server(20)}
+                </div>
+                <div style="padding:12px 0;">
+                  <div class="kpi-num">99.9%</div>
+                  <div class="kpi-lbl">Monthly Server &amp; Console Uptime</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div>At most <strong>43 min</strong> unplanned downtime/month.</div>
+                  <div>Weak GPS (<strong>&gt; 50m</strong> or <strong>&gt; 3s</strong> indoors) auto-falls back to Wi-Fi/Cell without blocking alerts.</div>
+                  <div>AI failure switches to manual within <strong>1s</strong>; offline media persists across restarts.</div>
+                </div>
+              </div>
+
+              <div class="bento-card" style="border-top:4px solid var(--cobalt);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt-dark);">03 · SCALABILITY</span>
+                  ${IC.users(20)}
+                </div>
+                <div style="padding:12px 0;">
+                  <div class="kpi-num">1,000+</div>
+                  <div class="kpi-lbl">Concurrent Users · 150 Alerts / Min</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div>Handles <strong>150 alerts/min</strong> regional bursts while keeping 95% of dispatches under 2 seconds.</div>
+                  <div>Runs on <strong>Android 8.0+</strong> &amp; <strong>iOS 13.0+</strong> (including 2 GB RAM phones).</div>
+                  <div>Web Consoles run on latest 2 versions of <strong>Chrome, Firefox &amp; Edge</strong>.</div>
+                </div>
+              </div>
+
+              <div class="bento-card" style="border-top:4px solid var(--amber);justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--amber-dark);">04 · ACCESSIBILITY</span>
+                  ${IC.listen(20)}
+                </div>
+                <div style="padding:12px 0;">
+                  <div class="kpi-num">48 dp</div>
+                  <div class="kpi-lbl">Minimum Touch Target Size</div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div>Full <strong>TalkBack</strong> &amp; <strong>VoiceOver</strong> + large system fonts without overlap.</div>
+                  <div>Offline <strong>Listen</strong> audio stored on-device + 100% Arabic RTL &amp; English LTR.</div>
+                  <div>One-time adult sign-up finishes in <strong>under 2 minutes</strong>.</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:700;">
+                <span style="color:var(--emerald);">${IC.shield(20)}</span>
+                <span>Safety Invariants: Always Silent by Default · Fixed Legal Notice (No Popup) · Zero Permanent Bans</span>
+              </div>
+              <span class="tag-pill tag-paper" style="font-family:var(--font-mono);">NFR-06 · NFR-07 · NFR-08</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // === SLIDE 12: MEMBER 12 — EXTERNAL INTERFACES, DOMAIN RULES & Q&A ===
+      function renderSlide12() {
+        return `
+          <div class="exec-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <span class="eyebrow emerald">Member 12 / 12 · External Interfaces (3.3), Domain (3.4) &amp; Closing</span>
+                <h1 style="margin:12px 0 0;font-family:var(--font-display);font-size:52px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;">
+                  Complete Architecture &amp; Regulatory Fit.
+                </h1>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="demo-btn" onclick="App.go(2)">Jump: Sign-Up</button>
+                <button type="button" class="demo-btn" onclick="App.go(8)">Jump: 3-Pane Console</button>
+                <button type="button" class="demo-btn" onclick="App.go(9)">Jump: Trust Formula</button>
+              </div>
+            </div>
+
+            <!-- 3-Column External Interfaces Diagram -->
+            <div style="display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;">
+              <div class="bento-card" style="justify-content:space-between;">
+                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">01 · USER &amp; HARDWARE INTERFACES</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div class="ph-box" style="font-size:14.5px;"><strong>3 Interfaces:</strong> 9 Citizen App Screens, 3-Pane Department Console, and Restricted Admin Web Screen.</div>
+                  <div class="ph-box" style="font-size:14.5px;"><strong>Device Hardware:</strong> GPS, Camera (photo/10s video), Mic, Speaker, SIM/SMS modem, and native dialer.</div>
+                  <div class="ph-box" style="font-size:14.5px;"><strong>Offline TTS:</strong> Android TextToSpeech &amp; iOS AVSpeechSynthesizer with on-device AR/EN audio.</div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;color:var(--muted);">${IC.arrowR(24)}</div>
+
+              <div class="bento-card" style="background:var(--ink);color:#FFFFFF;border-color:var(--ink);justify-content:space-between;">
+                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:#34D399;">02 · COMMUNICATION PROTOCOLS</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#E2E8F0;line-height:1.45;">
+                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>HTTPS REST (JSON) &amp; Secure WebSockets</strong> — TLS 1.2+ for real-time dispatch &amp; NEW INFO.</div>
+                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>Free SMS Protocol (≤160 chars)</strong> — Zero-rated SMPP short code + auto confirmation reply.</div>
+                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>Voice &amp; Offline Queue</strong> — Native dialer (122/123/180), VoIP Call Caller &amp; auto-syncing queue.</div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:center;color:var(--muted);">${IC.arrowR(24)}</div>
+
+              <div class="bento-card" style="justify-content:space-between;">
+                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--violet);">03 · EXTERNAL SERVICES &amp; STORAGE</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
+                  <div class="ph-box" style="font-size:14.5px;"><strong>Google Maps SDK &amp; Places:</strong> Pin display, address search, and street names for duplicate checks.</div>
+                  <div class="ph-box" style="font-size:14.5px;"><strong>Ask AI &amp; National ID API:</strong> &lt;4s triage/summary + official 14-digit ID &amp; age verification.</div>
+                  <div class="ph-box" style="font-size:14.5px;"><strong>SMPP Gateway &amp; Cloud Storage:</strong> Telecom SMS + Relational DB + AES-256 encrypted media storage.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Domain Requirements Strip (DR-01 to DR-04) -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+              ${[
+                ['DR-01', 'Emergency Regulations',  'Complements 122 / 123 / 180 with fixed legal warning against false alerts.'],
+                ['DR-02', 'Data Privacy Law',       'Law No. 151/2020: restricted staff access + retention deletion policy.'],
+                ['DR-03', 'National Identity Rules','14-digit National ID / birth certificate ID + guardian consent under 18.'],
+                ['DR-04', 'Telecom Standards',      'Zero-rated Free SMS short code via SMPP with WE, Vodafone, Orange & e&.'],
+              ].map(([id, t, d]) => `
+                <div style="background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:15px 17px;">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                    <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--ink);color:#FFFFFF;">${id}</span>
+                    <span style="font-size:14.5px;font-weight:800;">${t}</span>
+                  </div>
+                  <div style="font-size:13.5px;color:var(--ink-sec);line-height:1.4;">${d}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div style="background:var(--ink);color:#FFFFFF;border-radius:16px;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="font-family:var(--font-display);font-size:21px;font-weight:800;">
+                Thank You — Questions &amp; Live Q&amp;A Sandbox Ready.
+              </div>
+              <span style="font-family:var(--font-mono);font-size:13px;color:#94A3B8;">ALL 12 MEMBERS · FULL SRS COVERAGE (3.1 – 3.4)</span>
+            </div>
+          </div>
+        `;
+      }
+
+      /* -----------------------------------------------------------------------
+         8. RENDER DISPATCHER & DIRECT 2-SECOND HOLD DANGER BINDING
+         ----------------------------------------------------------------------- */
+      const RENDERERS = {
+        1: renderSlide1, 2: renderSlide2, 3: renderSlide3, 4: renderSlide4,
+        5: renderSlide5, 6: renderSlide6, 7: renderSlide7, 8: renderSlide8,
+        9: renderSlide9, 10: renderSlide10, 11: renderSlide11, 12: renderSlide12,
+      };
+
+      function bindDangerHold() {
+        const btn = document.getElementById('danger-hold-btn');
+        const fill = document.getElementById('danger-hold-fill');
+        const main = document.getElementById('danger-hold-main');
+        if (!btn || !fill || !main || S.s2DangerUnlocked) return;
+
+        let startAt = 0;
+
+        const begin = (e) => {
+          e.preventDefault();
+          if (holdInt || S.s2DangerUnlocked) return;
+          startAt = Date.now();
+          holdInt = setInterval(() => {
+            const elapsed = Date.now() - startAt;
+            const pct = Math.min(100, (elapsed / 2000) * 100);
+            fill.style.width = pct + '%';
+            main.innerHTML = `${IC.warn(17)}<span>${S.lang === 'ar' ? `جاري الضغط ${(elapsed / 1000).toFixed(1)}ث / 2.0ث` : `Holding ${(elapsed / 1000).toFixed(1)}s / 2.0s`}</span>`;
+            if (elapsed >= 2000) {
+              clearInterval(holdInt);
+              holdInt = null;
+              S.s2DangerUnlocked = true;
+              logAudit('DANGER', '2-second DANGER rescue unlocked (1-time Device ID bypass)');
+              renderSlide(2);
+              showToast(2, '1-time DANGER rescue unlocked via Device ID!', true);
+            }
+          }, 40);
+        };
+
+        const cancel = () => {
+          if (!holdInt) return;
+          clearInterval(holdInt);
+          holdInt = null;
+          fill.style.width = '0%';
+          renderSlide(2);
+          showToast(2, 'Keep holding for 2 full seconds to unlock DANGER rescue.');
+        };
+
+        btn.addEventListener('pointerdown', begin);
+        btn.addEventListener('pointerup', cancel);
+        btn.addEventListener('pointerleave', cancel);
+        btn.addEventListener('pointercancel', cancel);
+      }
+
+      function renderSlide(n) {
+        const el = document.getElementById(`slide-${n}`);
+        if (!el || !RENDERERS[n]) return;
+        el.innerHTML = RENDERERS[n]();
+        if (n === 2) bindDangerHold();
+      }
+
+      function updateChrome() {
+        const m = MEMBERS[S.slide - 1];
+        document.getElementById('top-member-pill').textContent = `MEMBER ${m.pad} OF 12`;
+        document.getElementById('top-topic').textContent = m.topic;
+        document.getElementById('progress-fill').style.width = `${(S.slide / 12) * 100}%`;
+        document.getElementById('progress-counter').textContent = `${m.pad} / 12`;
+
+        const prevBtn = document.getElementById('prev-btn');
+        prevBtn.classList.toggle('is-hidden', S.slide === 1);
+
+        const nextBtn = document.getElementById('next-btn');
+        const nextLbl = document.getElementById('next-label');
+        const nextIco = document.getElementById('next-ico');
+
+        if (S.slide < 12) {
+          const nxt = MEMBERS[S.slide];
+          nextBtn.className = 'next-btn';
+          nextLbl.textContent = `Next: Member ${nxt.pad} — ${nxt.short}`;
+          nextIco.innerHTML = '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>';
+        } else {
+          nextBtn.className = 'next-btn restart';
+          nextLbl.textContent = 'Restart Presentation (Slide 01)';
+          nextIco.innerHTML = '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>';
+        }
+      }
+
+      function go(n) {
+        if (n < 1) n = 1;
+        if (n > 12) n = 1;
+        clearTimers();
+        stopListen();
+        S.slide = n;
+        for (let i = 1; i <= 12; i++) {
+          const el = document.getElementById(`slide-${i}`);
+          if (el) el.classList.toggle('active', i === n);
+        }
+        renderSlide(n);
+        updateChrome();
+      }
+
+      /* -----------------------------------------------------------------------
+         9. PUBLIC INTERACTIVE HANDLERS (window.App)
+         ----------------------------------------------------------------------- */
+      window.App = {
+        go,
+        next: () => go(S.slide < 12 ? S.slide + 1 : 1),
+        prev: () => { if (S.slide > 1) go(S.slide - 1); },
+        reset: () => {
+          clearTimers();
+          stopListen();
+          S = freshState();
+          go(1);
+        },
+        toggleFullscreen: () => {
+          try {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+          } catch (e) {}
+        },
+        toggleLang: () => {
+          stopListen();
+          S.lang = S.lang === 'en' ? 'ar' : 'en';
+          renderSlide(S.slide);
+        },
+        toggleListen,
+        stopListen: () => { stopListen(); renderSlide(S.slide); },
+        guard: (slideNum, msg) => showToast(slideNum, msg, false),
+
+        // Slide 2
+        s2SetMode: (m) => { clearTimers(); S.s2Mode = m; S.s2OtpOpen = false; renderSlide(2); },
+        s2ResetDanger: () => { S.s2DangerUnlocked = false; renderSlide(2); },
+        s2SendOtp: () => { S.s2OtpOpen = true; renderSlide(2); showToast(2, '6-digit SMS OTP sent (expires in 5 min, max 3 tries).', true); },
+        s2VerifyOtp: () => { S.s2OtpOpen = false; S.s2OtpVerified = true; renderSlide(2); showToast(2, 'Phone verified! Account registered without a password.', true); },
+        s2ApproveParent: () => { S.s2ParentApproved = true; renderSlide(2); showToast(2, 'Parent approved! Minor account active with auto SMS alerts.', true); },
+
+        // Slide 3
+        s3SetMode: (m) => {
+          S.s3Mode = m;
+          if (m === 'proof') {
+            S.s3Svcs = ['amb', 'fir']; S.s3Size = 'few';
+            S.s3Proof = { photo: true, voice: true, text: true };
+          } else {
+            S.s3Svcs = ['amb']; S.s3Size = null;
+            S.s3Proof = { photo: false, voice: false, text: false };
+          }
+          renderSlide(3);
+        },
+        s3ToggleSvc: (id) => {
+          S.s3Svcs = S.s3Svcs.includes(id) ? S.s3Svcs.filter(x => x !== id) : [...S.s3Svcs, id];
+          renderSlide(3);
+        },
+        s3ToggleSize: (sz) => { S.s3Size = S.s3Size === sz ? null : sz; renderSlide(3); },
+        s3ToggleProof: (k) => { S.s3Proof[k] = !S.s3Proof[k]; renderSlide(3); },
+        s3SetNote: (v) => { S.s3Note = v; },
+        s3Send: () => {
+          if (S.s3Svcs.length === 0) {
+            showToast(3, 'Pick at least 1 service (Minimum 1 Input Rule).', false);
+            return;
+          }
+          logAudit('ALERT', `Citizen sent alert (${S.s3Svcs.join('+').toUpperCase()}) from Main Screen`);
+          showToast(3, 'Alert sent! Main details delivered in <2s before media upload.', true);
+        },
+
+        // Slide 4 (15-second pauseable auto-merge countdown)
+        s4StartDupTimer: () => {
+          if (dupInt) clearInterval(dupInt);
+          dupInt = setInterval(() => {
+            if (S.s4DupPaused || S.s4DupOutcome || S.s4Mode !== 'dup_popup') return;
+            S.s4DupTimer--;
+            if (S.s4DupTimer <= 0) {
+              clearInterval(dupInt);
+              dupInt = null;
+              S.s4Mode = 'auto_merge';
+              logAudit('MERGE', 'Auto-merged duplicate alert into #1042 on timeout');
+            }
+            renderSlide(4);
+          }, 1000);
+        },
+        s4SetMode: (m) => {
+          clearTimers();
+          S.s4Mode = m;
+          S.s4DupOutcome = null;
+          S.s4DupPaused = false;
+          if (m === 'near') { S.s4PinX = 110; S.s4PinY = 172; }
+          if (m === 'far')  { S.s4PinX = 278; S.s4PinY = 58; }
+          if (m === 'dup_popup') {
+            S.s4DupTimer = 5;
+            App.s4StartDupTimer();
+          }
+          renderSlide(4);
+        },
+        s4TogglePause: () => {
+          S.s4DupPaused = !S.s4DupPaused;
+          renderSlide(4);
+        },
+        s4MapClick: (ev, box) => {
+          const rect = box.getBoundingClientRect();
+          const x = Math.round(((ev.clientX - rect.left) / rect.width) * 340);
+          const y = Math.round(((ev.clientY - rect.top) / rect.height) * 260);
+          S.s4PinX = Math.max(18, Math.min(322, x));
+          S.s4PinY = Math.max(20, Math.min(240, y));
+          renderSlide(4);
+        },
+        s4SetBldg: (v) => { S.s4Bldg = v; },
+        s4PickDup: (choice) => {
+          clearTimers();
+          S.s4DupOutcome = choice;
+          logAudit('DUP', choice === 'merged' ? 'User confirmed Same Problem → merged into #1042' : 'User chose Different → opened #1050');
+          renderSlide(4);
+        },
+
+        // Slide 5
+        s5SetMode: (m) => {
+          clearTimers();
+          S.s5Mode = m;
+          S.s5Sent = false;
+          S.s5Paused = false;
+          if (m === 'result') {
+            S.s5Countdown = 5;
+            aiInt = setInterval(() => {
+              if (S.s5Paused) return;
+              S.s5Countdown--;
+              if (S.s5Countdown <= 0) {
+                clearInterval(aiInt);
+                aiInt = null;
+                S.s5Sent = true;
+                logAudit('AI', 'Ask AI auto-sent alert after 5-second review timer');
+              }
+              renderSlide(5);
+            }, 1000);
+          }
+          renderSlide(5);
+        },
+        s5ToggleSvc: (id) => {
+          S.s5Svcs = S.s5Svcs.includes(id) ? S.s5Svcs.filter(x => x !== id) : [...S.s5Svcs, id];
+          renderSlide(5);
+        },
+        s5PauseEdit: () => {
+          S.s5Paused = true;
+          if (aiInt) { clearInterval(aiInt); aiInt = null; }
+          renderSlide(5);
+          showToast(5, 'Countdown paused while editing.', true);
+        },
+        s5SendNow: () => {
+          clearTimers();
+          S.s5Sent = true;
+          logAudit('AI', 'User confirmed and sent Ask AI alert');
+          renderSlide(5);
+          showToast(5, 'Confirmed & sent to department!', true);
+        },
+
+        // Slide 6
+        s6SetMode: (m) => {
+          clearTimers();
+          S.s6Mode = m;
+          S.s6Dialing = null;
+          if (m !== 'queue') { S.s6UploadPct = 0; S.s6Synced = false; }
+          renderSlide(6);
+        },
+        s6Reconnect: () => {
+          if (S.s6Synced) return;
+          clearTimers();
+          S.s6UploadPct = 15;
+          renderSlide(6);
+          uploadInt = setInterval(() => {
+            S.s6UploadPct += 25;
+            if (S.s6UploadPct >= 100) {
+              clearInterval(uploadInt);
+              uploadInt = null;
+              S.s6UploadPct = 100;
+              S.s6Synced = true;
+              logAudit('SYNC', 'Offline media queue auto-uploaded to #1042 on 4G reconnect');
+            }
+            renderSlide(6);
+          }, 180);
+        },
+        s6Dial: (num) => {
+          S.s6Dialing = num;
+          renderSlide(6);
+          showToast(6, `Opening native phone dialer for ${num}...`, true);
+        },
+
+        // Slide 7
+        s7SetMode: (m) => { S.s7Mode = m; renderSlide(7); },
+        s7SetStep: (st) => { S.s7Step = st; renderSlide(7); },
+        s7PushInfo: (kind) => {
+          S.s7NewInfoCount++;
+          S.s7LastInfo = kind;
+          const inc1042 = S.incidents.find(i => i.id === 1042);
+          if (inc1042) { inc1042.hasNewInfo = true; inc1042.newInfoSeen = false; }
+          logAudit('INFO', `Citizen sent NEW INFO (${kind}) on #1042`);
+          renderSlide(7);
+          showToast(7, `Sent ${kind} — Dept NEW INFO banner lit within 2s!`, true);
+        },
+        s7ConfirmCancel: (msg) => {
+          S.s7Mode = 'live';
+          logAudit('CANCEL', msg);
+          renderSlide(7);
+          showToast(7, msg, true);
+        },
+
+        // Slide 8: 3-Pane Master-Detail Department Console
+        s8SetScenario: (sc) => {
+          S.s8Scenario = sc;
+          S.s8Modal = null;
+          if (sc === 'multi') {
+            S.selectedIncId = 1042;
+            S.selectedCallerId = 'c1';
+          } else if (sc === 'new_info') {
+            S.selectedIncId = 1042;
+            const i = S.incidents.find(x => x.id === 1042);
+            if (i) { i.hasNewInfo = true; i.newInfoSeen = false; }
+            S.selectedCallerId = 'c2';
+          } else if (sc === 'low_trust') {
+            S.selectedIncId = 1049;
+            S.selectedCallerId = 'c5';
+          } else if (sc === 'add_dept') {
+            S.selectedIncId = 1042;
+            S.s8Modal = 'notify';
+          } else if (sc === 'merge_split') {
+            S.selectedIncId = 1042;
+            S.selectedCallerId = 'c3';
+          }
+          renderSlide(8);
+        },
+        s8SelectIncident: (id) => {
+          S.selectedIncId = id;
+          const inc = S.incidents.find(i => i.id === id);
+          if (inc && inc.callers.length > 0) S.selectedCallerId = inc.callers[0].id;
+          if (inc && inc.status === 'Sent') {
+            inc.status = 'Seen by Dept';
+            logAudit('VIEW', `Dispatcher opened #${inc.id} → Citizen status updated to Seen by Dept`);
+          }
+          renderSlide(8);
+        },
+        s8SelectCaller: (cid) => {
+          S.selectedCallerId = cid;
+          renderSlide(8);
+        },
+        s8MarkNewSeen: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          if (!inc) return;
+          inc.newInfoSeen = !inc.newInfoSeen;
+          logAudit('SEEN', `Dispatcher toggled NEW INFO seen on #${inc.id}`);
+          renderSlide(8);
+        },
+        s8MarkHelpSent: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          if (!inc) return;
+          inc.status = 'Help On The Way';
+          S.s7Step = 3;
+          logAudit('HELP', `Mark Help Sent on #${inc.id} → all ${inc.callers.length} citizen phone(s) updated`);
+          renderSlide(8);
+          showToast(8, `Incident #${inc.id} → Help On The Way! All linked citizens notified.`, true);
+        },
+        s8OpenNotify: () => { S.s8Modal = 'notify'; renderSlide(8); },
+        s8CloseModal: () => { S.s8Modal = null; renderSlide(8); },
+        s8AddDept: (code, name) => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          if (inc && !inc.svcs.includes(code)) inc.svcs.push(code);
+          S.s8Modal = null;
+          logAudit('DEPT', `+ Notify Dept: Forwarded #${inc.id} to ${name} (no chat)`);
+          renderSlide(8);
+          showToast(8, `Forwarded exact card #${inc.id} to ${name} & updated citizen screens!`, true);
+        },
+        s8Merge1043: () => {
+          const mainInc = S.incidents.find(i => i.id === 1042);
+          const nearIdx = S.incidents.findIndex(i => i.id === 1043);
+          if (!mainInc || nearIdx === -1) return;
+          const nearInc = S.incidents[nearIdx];
+          nearInc.callers.forEach(c => mainInc.callers.push(c));
+          S.incidents.splice(nearIdx, 1);
+          logAudit('MERGE', 'Manually merged nearby #1043 into #1042 (per-caller scores preserved)');
+          renderSlide(8);
+          showToast(8, 'Merged #1043 into #1042! Caller Omar A. joined with his own 85/100 score.', true);
+        },
+        s8CloseIncident: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          if (!inc) return;
+          inc.status = 'Closed';
+          logAudit('CLOSE', `Closed #${inc.id} — blocks future merges`);
+          renderSlide(8);
+          showToast(8, `Incident #${inc.id} closed — new alerts will not merge into it.`, true);
+        },
+        s8CallCaller: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          const c = inc?.callers.find(x => x.id === S.selectedCallerId);
+          if (!c) return;
+          logAudit('CALL', `Dispatcher dialed ${c.name} (${c.phone}) on #${inc.id}`);
+          showToast(8, `Calling ${c.name} (${c.phone}) via department VoIP...`, true);
+        },
+        s8SplitCaller: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          if (!inc || inc.callers.length <= 1) return;
+          const idx = inc.callers.findIndex(x => x.id === S.selectedCallerId);
+          if (idx === -1) return;
+          const [moved] = inc.callers.splice(idx, 1);
+          const newId = S.nextIncId++;
+          S.incidents.push({
+            id: newId,
+            svcs: [...inc.svcs],
+            street: `${inc.street} (Split)`,
+            bldg: 'Separated by Dispatcher',
+            status: 'Seen by Dept',
+            hasNewInfo: false,
+            newInfoSeen: false,
+            summary: `Split from #${inc.id}: ${moved.note}`,
+            pinX: moved.px, pinY: moved.py,
+            callers: [moved],
+          });
+          S.selectedIncId = newId;
+          S.selectedCallerId = moved.id;
+          logAudit('SPLIT', `Split ${moved.name} out of #${inc.id} into new incident #${newId}`);
+          renderSlide(8);
+          showToast(8, `Split ${moved.name} into separate Incident #${newId} in the left sidebar!`, true);
+        },
+        s8MarkCallerFake: () => {
+          const inc = S.incidents.find(i => i.id === S.selectedIncId);
+          const c = inc?.callers.find(x => x.id === S.selectedCallerId);
+          if (!c) return;
+          c.pastFakes++;
+          const st = calcCallerScore(c);
+          logAudit('FAKE', `Marked ${c.name} fake (-25 H) on #${inc.id} → Personal Trust now ${st.score}/100 (No Ban)`);
+          renderSlide(8);
+          showToast(8, `Deducted -25 from ${c.name} only → Personal Trust is now ${st.score}/100 (${st.tier}, No Ban).`, true);
+        },
+
+        // Slide 9: Per-Caller Trust Score Simulator (V + P + L + H)
+        s9Preset: (p) => {
+          S.s9Preset = p;
+          if (p === 'high')   S.sim = { V: 35, P: 30, L: 20, H: 15 };
+          if (p === 'medium') S.sim = { V: 35, P: 0,  L: 0,  H: 15 };
+          if (p === 'low')    S.sim = { V: 35, P: 0,  L: 0,  H: -50 };
+          if (p === 'danger') S.sim = { V: 10, P: 15, L: 20, H: 15 };
+          renderSlide(9);
+        },
+        s9Factor: (k, v) => {
+          S.s9Preset = 'custom';
+          S.sim[k] = Number(v);
+          renderSlide(9);
+        },
+
+        // Slide 10: Admin
+        s10SetMode: (m) => { S.s10Mode = m; renderSlide(10); },
+        s10Slide: (k, v) => {
+          S.admin[k] = Number(v);
+          logAudit('ADMIN', `Admin updated ${k} to ${v}`);
+          renderSlide(10);
+        },
+      };
+
+      /* -----------------------------------------------------------------------
+         10. KEYBOARD NAVIGATION & BOOTSTRAP
+         ----------------------------------------------------------------------- */
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); App.next(); }
+        if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   { e.preventDefault(); App.prev(); }
+        if (e.key === 'f' || e.key === 'F')                 { e.preventDefault(); App.toggleFullscreen(); }
+      });
+
+      window.addEventListener('resize', scaleStage);
+      window.addEventListener('load', () => {
+        scaleStage();
+        go(1);
+      });
+    })();
+  </script>
+</body>
+</html>
