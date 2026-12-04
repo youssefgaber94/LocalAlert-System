@@ -646,11 +646,19 @@
     }
 
     .ph-legal-subtle {
-      font-size: 10.5px;
-      line-height: 1.35;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #78350F;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.38;
       text-align: center;
-      color: var(--muted);
-      padding: 2px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* Bounded Toast & Modal inside Phone or Console */
@@ -1175,6 +1183,53 @@
       color: var(--muted);
       margin-top: 6px;
     }
+
+    /* Clean Swiss Editorial Spec Rows (Slides 11 & 12 — zero nested box clutter) */
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+      margin-top: 4px;
+    }
+
+    .spec-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14.5px;
+      line-height: 1.42;
+      color: var(--ink-sec);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .dark-band {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dark-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
@@ -1470,6 +1525,7 @@
 
           // Slide 10: Admin Console
           s10Mode: 'settings',
+
           admin: { normRad: 100, fireRad: 500, dupWin: 10, aiTimeout: 4, autoSend: 5 },
           audit: [
             { ts: '20:04:12', tag: 'ALERT', msg: 'Incident #1042 created — El-Tahrir St (Fire + Ambulance)' },
@@ -1919,8 +1975,8 @@
       function renderSlide3() {
         const ar = S.lang === 'ar';
         const legalSubtle = ar
-          ? 'يدعم 122 · 123 · 180 — البلاغات الكاذبة عليها مساءلة قانونية'
-          : 'Supports 122 · 123 · 180 — False reports carry legal penalties';
+          ? `${IC.shield(15)}<span>يدعم <strong>122 · 123 · 180</strong> — البلاغات الكاذبة عليها مساءلة قانونية</span>`
+          : `${IC.shield(15)}<span>Supports <strong>122 · 123 · 180</strong> — False reports carry legal penalties</span>`;
 
         const buttonsHtml = [
           ['normal',   'Normal Screen'],
@@ -2151,8 +2207,8 @@
       function renderSlide5() {
         const ar = S.lang === 'ar';
         const legalSubtle = ar
-          ? 'يدعم 122 · 123 · 180 — البلاغات الكاذبة عليها مساءلة قانونية'
-          : 'Supports 122 · 123 · 180 — False reports carry legal penalties';
+          ? `${IC.shield(15)}<span>يدعم <strong>122 · 123 · 180</strong> — البلاغات الكاذبة عليها مساءلة قانونية</span>`
+          : `${IC.shield(15)}<span>Supports <strong>122 · 123 · 180</strong> — False reports carry legal penalties</span>`;
 
         const buttonsHtml = [
           ['input',   'Ask AI Input'],
@@ -2952,31 +3008,32 @@
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:14px;">
               <div>
                 <div style="font-family:var(--font-display);font-size:24px;font-weight:800;">Live Admin Settings</div>
-                <div style="font-size:14px;color:var(--muted);">Changes apply immediately without code redeployment (NFR-23)</div>
+                <div style="font-size:14px;color:var(--muted);">Changes apply immediately without code redeployment (FR-50 · NFR-23)</div>
               </div>
               <span class="tag-pill tag-high">ADMIN AUTHENTICATED</span>
             </div>
 
             ${[
-              ['normRad',   'Normal Duplicate Radius',         a.normRad + ' m',   50, 300, 10],
-              ['fireRad',   'Fire & Highway Duplicate Radius', a.fireRad + ' m',  200, 1000, 50],
-              ['dupWin',    'Duplicate Time Window',           a.dupWin + ' min',   5, 30, 1],
-              ['aiTimeout', 'Ask AI Max Timeout',              a.aiTimeout + ' s',  2, 8, 1],
-              ['autoSend',  'Auto-Send / Auto-Merge Timer',    a.autoSend + ' s',   3, 15, 1],
-            ].map(([k, lbl, val, min, max, step]) => `
+              ['normRad',   'Normal Duplicate Radius',         'm',   50, 300, 10],
+              ['fireRad',   'Fire & Highway Duplicate Radius', 'm',  200, 1000, 50],
+              ['dupWin',    'Duplicate Time Window',           'min',  5, 30, 1],
+              ['aiTimeout', 'Ask AI Max Timeout',              's',    2, 8, 1],
+              ['autoSend',  'Auto-Send / Auto-Merge Timer',    's',    3, 15, 1],
+            ].map(([k, lbl, unit, min, max, step]) => `
               <div>
                 <div class="factor-head">
                   <span style="font-size:15px;color:var(--ink);">${lbl}</span>
-                  <span style="font-family:var(--font-mono);font-size:15px;color:var(--cobalt);">${val}</span>
+                  <span id="val-${k}" style="font-family:var(--font-mono);font-size:15px;color:var(--cobalt);">${a[k]} ${unit}</span>
                 </div>
-                <input type="range" min="${min}" max="${max}" step="${step}" value="${a[k]}" style="width:100%;accent-color:#111318;cursor:pointer;" oninput="App.s10Slide('${k}', this.value)" />
+                <input type="range" min="${min}" max="${max}" step="${step}" value="${a[k]}" style="width:100%;accent-color:#111318;cursor:pointer;" oninput="App.s10Preview('${k}', this.value, '${unit}')" onchange="App.s10Commit('${k}', '${lbl}', this.value, '${unit}')" />
               </div>
             `).join('')}
 
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px;border-top:1px solid var(--rule);">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:10px;border-top:1px solid var(--rule);">
               <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--emerald-dark);">AES-256</div><div style="font-size:11.5px;color:var(--muted);">At Rest</div></div>
               <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--cobalt-dark);">TLS 1.2+</div><div style="font-size:11.5px;color:var(--muted);">In Transit</div></div>
               <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--amber-dark);">5/hr · 30m</div><div style="font-size:11.5px;color:var(--muted);">Rate &amp; Session</div></div>
+              <div class="ph-box" style="text-align:center;"><div style="font-family:var(--font-mono);font-weight:700;color:var(--violet-dark);">Law 151/2020</div><div style="font-size:11.5px;color:var(--muted);">OTP 5m · 3 Tries</div></div>
             </div>
           </div>
         ` : `
@@ -3012,91 +3069,122 @@
       // === SLIDE 11: MEMBER 11 — NON-FUNCTIONAL REQUIREMENTS & SLAS ===
       function renderSlide11() {
         return `
-          <div class="exec-wrap">
+          <div class="exec-wrap" style="justify-content:space-between;gap:18px;">
+            <!-- Header -->
             <div style="display:flex;justify-content:space-between;align-items:flex-end;">
               <div>
                 <span class="eyebrow cobalt">Member 11 / 12 · Non-Functional Requirements (SRS 3.2)</span>
-                <h1 style="margin:12px 0 0;font-family:var(--font-display);font-size:54px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;">
-                  Engineered for Emergency Speed &amp; Scale.
+                <h1 style="margin:10px 0 0;font-family:var(--font-display);font-size:48px;font-weight:800;letter-spacing:-0.03em;line-height:1.06;">
+                  Engineered for Emergency Speed, Scale &amp; Safety.
                 </h1>
               </div>
-              <div style="font-family:var(--font-mono);font-size:14px;color:var(--muted);text-align:right;">
+              <div style="font-family:var(--font-mono);font-size:14px;color:var(--muted);text-align:right;line-height:1.5;">
                 MEASURABLE SLAs<br/><strong style="color:var(--ink);">NFR-01 THROUGH NFR-23</strong>
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
-              <div class="bento-card" style="border-top:4px solid var(--crimson);justify-content:space-between;">
+            <!-- Tier 1: 4 Crisp Metric Pillars -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch;">
+              <div class="bento-card" style="padding:22px 24px;border-top:4px solid var(--crimson);gap:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--crimson-dark);">01 · PERFORMANCE</span>
-                  ${IC.clock(20)}
+                  <span style="color:var(--crimson);">${IC.clock(20)}</span>
                 </div>
-                <div style="padding:12px 0;">
-                  <div class="kpi-num">&lt; 2s</div>
-                  <div class="kpi-lbl">95% of Actions &amp; WebSocket Updates</div>
+                <div style="padding:6px 0 4px;">
+                  <div class="kpi-num" style="font-size:50px;">&lt; 2s</div>
+                  <div class="kpi-lbl">95% of Actions &amp; Live Updates</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div><strong>&lt; 3s</strong> cold app launch to first screen.</div>
-                  <div><strong>&lt; 4s</strong> Ask AI response (95% of requests).</div>
-                  <div>Main alert details send <strong>before</strong> compressed media (Photo <strong>&lt; 500 KB</strong>, Video <strong>&lt; 5 MB</strong>).</div>
+                <div class="spec-list">
+                  <div class="spec-row"><strong>&lt; 3s</strong> cold app launch to first screen.</div>
+                  <div class="spec-row"><strong>&lt; 4s</strong> Ask AI response (95% of requests).</div>
+                  <div class="spec-row">Alert text sends <strong>before</strong> media (Photo <strong>&lt;500 KB</strong>, Video <strong>&lt;5 MB</strong>).</div>
                 </div>
               </div>
 
-              <div class="bento-card" style="border-top:4px solid var(--emerald);justify-content:space-between;">
+              <div class="bento-card" style="padding:22px 24px;border-top:4px solid var(--emerald);gap:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--emerald-dark);">02 · RELIABILITY</span>
-                  ${IC.server(20)}
+                  <span style="color:var(--emerald);">${IC.server(20)}</span>
                 </div>
-                <div style="padding:12px 0;">
-                  <div class="kpi-num">99.9%</div>
+                <div style="padding:6px 0 4px;">
+                  <div class="kpi-num" style="font-size:50px;">99.9%</div>
                   <div class="kpi-lbl">Monthly Server &amp; Console Uptime</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div>At most <strong>43 min</strong> unplanned downtime/month.</div>
-                  <div>Weak GPS (<strong>&gt; 50m</strong> or <strong>&gt; 3s</strong> indoors) auto-falls back to Wi-Fi/Cell without blocking alerts.</div>
-                  <div>AI failure switches to manual within <strong>1s</strong>; offline media persists across restarts.</div>
+                <div class="spec-list">
+                  <div class="spec-row">Max <strong>43 min</strong> unplanned downtime per month.</div>
+                  <div class="spec-row">Weak GPS (<strong>&gt;50m</strong> or <strong>&gt;3s</strong>) falls back to Wi-Fi/Cell without blocking.</div>
+                  <div class="spec-row">AI failure switches to manual in <strong>1s</strong>; offline media persists across restarts.</div>
                 </div>
               </div>
 
-              <div class="bento-card" style="border-top:4px solid var(--cobalt);justify-content:space-between;">
+              <div class="bento-card" style="padding:22px 24px;border-top:4px solid var(--cobalt);gap:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt-dark);">03 · SCALABILITY</span>
-                  ${IC.users(20)}
+                  <span style="color:var(--cobalt);">${IC.users(20)}</span>
                 </div>
-                <div style="padding:12px 0;">
-                  <div class="kpi-num">1,000+</div>
-                  <div class="kpi-lbl">Concurrent Users · 150 Alerts / Min</div>
+                <div style="padding:6px 0 4px;">
+                  <div class="kpi-num" style="font-size:50px;">1,000+</div>
+                  <div class="kpi-lbl">Concurrent · 150 Alerts / Min</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div>Handles <strong>150 alerts/min</strong> regional bursts while keeping 95% of dispatches under 2 seconds.</div>
-                  <div>Runs on <strong>Android 8.0+</strong> &amp; <strong>iOS 13.0+</strong> (including 2 GB RAM phones).</div>
-                  <div>Web Consoles run on latest 2 versions of <strong>Chrome, Firefox &amp; Edge</strong>.</div>
+                <div class="spec-list">
+                  <div class="spec-row">Handles <strong>150 alerts/min</strong> regional bursts under the 2-second SLA.</div>
+                  <div class="spec-row">Runs on <strong>Android 8.0+</strong> &amp; <strong>iOS 13.0+</strong> (including 2 GB RAM phones).</div>
+                  <div class="spec-row">Web Consoles support latest 2 versions of <strong>Chrome, Firefox &amp; Edge</strong>.</div>
                 </div>
               </div>
 
-              <div class="bento-card" style="border-top:4px solid var(--amber);justify-content:space-between;">
+              <div class="bento-card" style="padding:22px 24px;border-top:4px solid var(--amber);gap:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--amber-dark);">04 · ACCESSIBILITY</span>
-                  ${IC.listen(20)}
+                  <span style="color:var(--amber);">${IC.listen(20)}</span>
                 </div>
-                <div style="padding:12px 0;">
-                  <div class="kpi-num">48 dp</div>
+                <div style="padding:6px 0 4px;">
+                  <div class="kpi-num" style="font-size:50px;">48 dp</div>
                   <div class="kpi-lbl">Minimum Touch Target Size</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--rule);padding-top:16px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div>Full <strong>TalkBack</strong> &amp; <strong>VoiceOver</strong> + large system fonts without overlap.</div>
-                  <div>Offline <strong>Listen</strong> audio stored on-device + 100% Arabic RTL &amp; English LTR.</div>
-                  <div>One-time adult sign-up finishes in <strong>under 2 minutes</strong>.</div>
+                <div class="spec-list">
+                  <div class="spec-row">Full <strong>TalkBack</strong> &amp; <strong>VoiceOver</strong> + large system fonts without overlap.</div>
+                  <div class="spec-row">Offline <strong>Listen</strong> voice stored on-device + 100% Arabic RTL &amp; English LTR.</div>
+                  <div class="spec-row">One-time adult registration finishes in <strong>under 2 minutes</strong>.</div>
                 </div>
               </div>
             </div>
 
-            <div style="background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;">
-              <div style="display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:700;">
-                <span style="color:var(--emerald);">${IC.shield(20)}</span>
-                <span>Safety Invariants: Always Silent by Default · Fixed Legal Notice (No Popup) · Zero Permanent Bans</span>
+            <!-- Tier 2: Prominent Safety Invariants Band (SRS 3.2.2) -->
+            <div class="dark-band" style="flex-shrink:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="color:#34D399;">${IC.shield(21)}</span>
+                  <span style="font-family:var(--font-display);font-size:21px;font-weight:800;">05 · Core Safety Invariants</span>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,0.16);color:#34D399;border:1px solid rgba(52,211,153,0.35);">SRS 3.2.2 · NFR-06 · NFR-07 · NFR-08</span>
               </div>
-              <span class="tag-pill tag-paper" style="font-family:var(--font-mono);">NFR-06 · NFR-07 · NFR-08</span>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+                <div class="dark-tile" style="border-top:3px solid #34D399;flex-direction:row;align-items:flex-start;gap:13px;">
+                  <div style="width:36px;height:36px;border-radius:10px;background:rgba(52,211,153,0.15);color:#34D399;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.silent(18)}</div>
+                  <div>
+                    <div style="font-size:15.5px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">Always Silent by Default <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;">NFR-06</span></div>
+                    <div style="font-size:13.5px;color:#E2E8F0;line-height:1.42;">No alert sounds, silent push notifications, and no camera flash — audio plays only on <strong>Listen</strong> or voice notes.</div>
+                  </div>
+                </div>
+
+                <div class="dark-tile" style="border-top:3px solid #FCD34D;flex-direction:row;align-items:flex-start;gap:13px;">
+                  <div style="width:36px;height:36px;border-radius:10px;background:rgba(252,211,77,0.15);color:#FCD34D;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.warn(18)}</div>
+                  <div>
+                    <div style="font-size:15.5px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">Fixed Legal Notice — No Popup <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;">NFR-07</span></div>
+                    <div style="font-size:13.5px;color:#E2E8F0;line-height:1.42;">Legal notices always appear as fixed text with <strong>no blocking popup or checkbox</strong> that delays sending an alert.</div>
+                  </div>
+                </div>
+
+                <div class="dark-tile" style="border-top:3px solid #FCA5A5;flex-direction:row;align-items:flex-start;gap:13px;">
+                  <div style="width:36px;height:36px;border-radius:10px;background:rgba(248,113,113,0.16);color:#FCA5A5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.shield(18)}</div>
+                  <div>
+                    <div style="font-size:15.5px;font-weight:800;color:#FFFFFF;margin-bottom:4px;">Zero Permanent Bans <span style="font-family:var(--font-mono);font-size:11px;color:#94A3B8;">NFR-08</span></div>
+                    <div style="font-size:13.5px;color:#E2E8F0;line-height:1.42;">Never permanently blocks any account from sending an emergency alert — repeat abusers are flagged <strong>Low Trust</strong>.</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -3105,78 +3193,120 @@
       // === SLIDE 12: MEMBER 12 — EXTERNAL INTERFACES, DOMAIN RULES & Q&A ===
       function renderSlide12() {
         return `
-          <div class="exec-wrap">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+          <div class="exec-wrap" style="justify-content:space-between;gap:12px;">
+            <!-- Header -->
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-shrink:0;">
               <div>
-                <span class="eyebrow emerald">Member 12 / 12 · External Interfaces (3.3), Domain (3.4) &amp; Closing</span>
-                <h1 style="margin:12px 0 0;font-family:var(--font-display);font-size:52px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;">
-                  Complete Architecture &amp; Regulatory Fit.
+                <span class="eyebrow emerald">Member 12 / 12 · External Interfaces (SRS 3.3) &amp; Domain Requirements (SRS 3.4)</span>
+                <h1 style="margin:6px 0 0;font-family:var(--font-display);font-size:38px;font-weight:800;letter-spacing:-0.03em;line-height:1.06;">
+                  External Interfaces &amp; Domain Compliance.
                 </h1>
               </div>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="demo-btn" onclick="App.go(2)">Jump: Sign-Up</button>
-                <button type="button" class="demo-btn" onclick="App.go(8)">Jump: 3-Pane Console</button>
-                <button type="button" class="demo-btn" onclick="App.go(9)">Jump: Trust Formula</button>
+              <div style="display:flex;gap:8px;flex-shrink:0;">
+                <button type="button" class="demo-btn" style="height:36px;padding:0 13px;font-size:13px;" onclick="App.go(2)">Jump: Sign-Up</button>
+                <button type="button" class="demo-btn" style="height:36px;padding:0 13px;font-size:13px;" onclick="App.go(8)">Jump: 3-Pane Console</button>
+                <button type="button" class="demo-btn" style="height:36px;padding:0 13px;font-size:13px;" onclick="App.go(9)">Jump: Trust Formula</button>
               </div>
             </div>
 
-            <!-- 3-Column External Interfaces Diagram -->
-            <div style="display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:stretch;">
-              <div class="bento-card" style="justify-content:space-between;">
-                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--cobalt);">01 · USER &amp; HARDWARE INTERFACES</div>
-                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div class="ph-box" style="font-size:14.5px;"><strong>3 Interfaces:</strong> 9 Citizen App Screens, 3-Pane Department Console, and Restricted Admin Web Screen.</div>
-                  <div class="ph-box" style="font-size:14.5px;"><strong>Device Hardware:</strong> GPS, Camera (photo/10s video), Mic, Speaker, SIM/SMS modem, and native dialer.</div>
-                  <div class="ph-box" style="font-size:14.5px;"><strong>Offline TTS:</strong> Android TextToSpeech &amp; iOS AVSpeechSynthesizer with on-device AR/EN audio.</div>
-                </div>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:center;color:var(--muted);">${IC.arrowR(24)}</div>
-
-              <div class="bento-card" style="background:var(--ink);color:#FFFFFF;border-color:var(--ink);justify-content:space-between;">
-                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:#34D399;">02 · COMMUNICATION PROTOCOLS</div>
-                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:#E2E8F0;line-height:1.45;">
-                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>HTTPS REST (JSON) &amp; Secure WebSockets</strong> — TLS 1.2+ for real-time dispatch &amp; NEW INFO.</div>
-                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>Free SMS Protocol (≤160 chars)</strong> — Zero-rated SMPP short code + auto confirmation reply.</div>
-                  <div style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.08);"><strong>Voice &amp; Offline Queue</strong> — Native dialer (122/123/180), VoIP Call Caller &amp; auto-syncing queue.</div>
-                </div>
-              </div>
-
-              <div style="display:flex;align-items:center;justify-content:center;color:var(--muted);">${IC.arrowR(24)}</div>
-
-              <div class="bento-card" style="justify-content:space-between;">
-                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--violet);">03 · EXTERNAL SERVICES &amp; STORAGE</div>
-                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--ink-sec);line-height:1.45;">
-                  <div class="ph-box" style="font-size:14.5px;"><strong>Google Maps SDK &amp; Places:</strong> Pin display, address search, and street names for duplicate checks.</div>
-                  <div class="ph-box" style="font-size:14.5px;"><strong>Ask AI &amp; National ID API:</strong> &lt;4s triage/summary + official 14-digit ID &amp; age verification.</div>
-                  <div class="ph-box" style="font-size:14.5px;"><strong>SMPP Gateway &amp; Cloud Storage:</strong> Telecom SMS + Relational DB + AES-256 encrypted media storage.</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Domain Requirements Strip (DR-01 to DR-04) -->
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
-              ${[
-                ['DR-01', 'Emergency Regulations',  'Complements 122 / 123 / 180 with fixed legal warning against false alerts.'],
-                ['DR-02', 'Data Privacy Law',       'Law No. 151/2020: restricted staff access + retention deletion policy.'],
-                ['DR-03', 'National Identity Rules','14-digit National ID / birth certificate ID + guardian consent under 18.'],
-                ['DR-04', 'Telecom Standards',      'Zero-rated Free SMS short code via SMPP with WE, Vodafone, Orange & e&.'],
-              ].map(([id, t, d]) => `
-                <div style="background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:15px 17px;">
-                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
-                    <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--ink);color:#FFFFFF;">${id}</span>
-                    <span style="font-size:14.5px;font-weight:800;">${t}</span>
+            <!-- MAIN SECTION: SRS 3.3 EXTERNAL INTERFACES (COMPLETE — ALL 4 SUBSECTIONS) -->
+            <div style="display:grid;grid-template-columns:515px 1fr 515px;gap:16px;align-items:stretch;">
+              <!-- COL 1: 3.3.1 USER INTERFACES + 3.3.2 HARDWARE INTERFACES -->
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="bento-card" style="padding:14px 17px;border-top:4px solid var(--cobalt);gap:6px;flex:1;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt-dark);">3.3.1 · USER INTERFACES</span>
+                    <span style="color:var(--cobalt);">${IC.grid(16)}</span>
                   </div>
-                  <div style="font-size:13.5px;color:var(--ink-sec);line-height:1.4;">${d}</div>
+                  <div class="spec-list" style="margin-top:2px;">
+                    <div class="spec-row" style="padding:6px 0;font-size:12.8px;line-height:1.36;"><strong>Citizen App (Android &amp; iOS):</strong> Large icons, clear colors, AR (RTL) &amp; EN (LTR), silent by default, offline Listen on every screen.</div>
+                    <div class="spec-row" style="padding:6px 0;font-size:12.8px;line-height:1.36;"><strong>9 Main Citizen Screens:</strong> First Open/Sign-Up (2s DANGER), Under-18, Main, Pick Location, Offline SMS/Call, Ask AI, AI Review/Fallback, Duplicate Check, Live Status.</div>
+                    <div class="spec-row" style="padding:6px 0;font-size:12.8px;line-height:1.36;"><strong>Department Console (Web):</strong> Active list, main workspace (size counts, map, media, NEW INFO, Help Sent, Notify Dept, Merge, Close) &amp; callers panel (V/P/L/H, Call, Split, Fake).</div>
+                    <div class="spec-row" style="padding:6px 0;font-size:12.8px;line-height:1.36;"><strong>Admin Web Screen:</strong> Restricted web screen for staff accounts, coverage areas, settings, and logs.</div>
+                  </div>
                 </div>
-              `).join('')}
+
+                <div class="bento-card" style="padding:14px 17px;border-top:4px solid var(--amber);gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--amber-dark);">3.3.2 · HARDWARE INTERFACES</span>
+                    <span style="color:var(--amber);">${IC.phone(16)}</span>
+                  </div>
+                  <div class="spec-list" style="margin-top:2px;">
+                    <div class="spec-row" style="padding:5.5px 0;font-size:12.8px;line-height:1.36;"><strong>Smartphone Sensors &amp; I/O:</strong> GPS receiver, camera (photos &amp; 10s videos), mic (voice &amp; Ask AI), speaker (Listen), touch screen.</div>
+                    <div class="spec-row" style="padding:5.5px 0;font-size:12.8px;line-height:1.36;"><strong>Network &amp; Telephony:</strong> Cellular data, Wi-Fi, SIM card, SMS hardware (Free SMS), and dialer for 122, 123 &amp; 180.</div>
+                    <div class="spec-row" style="padding:5.5px 0;font-size:12.8px;line-height:1.36;"><strong>Dept &amp; Admin Workstations:</strong> Keyboards, mice, touch screens, monitors, and speakers or headsets for voice notes &amp; calls.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- COL 2 (WIDEST): 3.3.3 SOFTWARE INTERFACES — ALL 7 INTEGRATIONS -->
+              <div class="bento-card" style="padding:15px 18px;border-top:4px solid var(--violet);gap:6px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--violet-dark);">3.3.3 · SOFTWARE INTERFACES (ALL 7 INTEGRATIONS)</span>
+                  <span style="color:var(--violet);">${IC.server(16)}</span>
+                </div>
+                <div class="spec-list" style="margin-top:2px;">
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>1. Mobile Operating Systems:</strong> Android (8.0+) &amp; iOS (13.0+) APIs for location, camera, mic, local storage, background uploads, and notifications.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>2. Offline Voice Reader (TTS):</strong> Built-in Android <code>TextToSpeech</code> &amp; iOS <code>AVSpeechSynthesizer</code> with offline AR/EN voice files for Listen.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>3. Maps Service (Google Maps):</strong> Google Maps SDK, Places Search, and Reverse Geocoding for map display, address search, and street names.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>4. Ask AI Service:</strong> External AI service for Egyptian Arabic &amp; English voice, photo, video, and text analysis, service selection, and short summaries.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>5. National ID Verification:</strong> Official National ID verification service for 14-digit National ID and birth certificate numbers.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>6. SMS Gateway (SMPP):</strong> SMPP API with <strong>WE, Vodafone, Orange &amp; e&amp;</strong> for OTP codes, parent alerts, confirmations, and zero-rated Free SMS short code.</div>
+                  <div class="spec-row" style="padding:6.5px 0;font-size:13.2px;line-height:1.36;"><strong>7. Database, Storage &amp; Browsers:</strong> Relational DB (users, alerts, incidents, logs), encrypted cloud media storage, and latest 2 versions of Chrome, Firefox &amp; Edge.</div>
+                </div>
+              </div>
+
+              <!-- COL 3: 3.3.4 COMMUNICATION INTERFACES — ALL 5 PROTOCOLS -->
+              <div class="bento-card" style="padding:15px 18px;border-top:4px solid var(--emerald);gap:6px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--emerald-dark);">3.3.4 · COMMUNICATION INTERFACES (5)</span>
+                  <span style="color:var(--emerald);">${IC.signal(16)}</span>
+                </div>
+                <div class="spec-list" style="margin-top:2px;">
+                  <div class="spec-row" style="padding:8.5px 0;font-size:13.2px;line-height:1.38;"><strong>1. HTTPS REST API:</strong> Encrypted HTTPS (TLS 1.2+) REST API with JSON messages between mobile app, web screens, and server.</div>
+                  <div class="spec-row" style="padding:8.5px 0;font-size:13.2px;line-height:1.38;"><strong>2. Real-Time WebSockets:</strong> Secure WebSockets pushing new incidents, Trust Score updates, and NEW INFO banners to Console, plus status updates to phones.</div>
+                  <div class="spec-row" style="padding:8.5px 0;font-size:13.2px;line-height:1.38;"><strong>3. Free SMS Protocol (≤160 ch):</strong> Fixed-format offline SMS (GPS, services, optional size, user ID) to zero-rated short code + confirmation SMS reply.</div>
+                  <div class="spec-row" style="padding:8.5px 0;font-size:13.2px;line-height:1.38;"><strong>4. Voice Calls:</strong> Native phone dialer for 122, 123, and 180, plus browser VoIP or connected department phone for Console Call Caller.</div>
+                  <div class="spec-row" style="padding:8.5px 0;font-size:13.2px;line-height:1.38;"><strong>5. Offline Media Queue:</strong> Local mobile upload queue that auto-sends saved offline media over HTTPS to the same incident once internet returns.</div>
+                </div>
+              </div>
             </div>
 
-            <div style="background:var(--ink);color:#FFFFFF;border-radius:16px;padding:16px 26px;display:flex;align-items:center;justify-content:space-between;">
-              <div style="font-family:var(--font-display);font-size:21px;font-weight:800;">
-                Thank You — Questions &amp; Live Q&amp;A Sandbox Ready.
+            <!-- COMPACT SECONDARY BAND: SRS 3.4 DOMAIN REQUIREMENTS (DR-01 – DR-04) -->
+            <div class="dark-band" style="padding:12px 18px;gap:9px;border-radius:16px;flex-shrink:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="color:#FCD34D;">${IC.shield(17)}</span>
+                  <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.04em;color:#F8FAFC;">3.4 · DOMAIN REQUIREMENTS (EGYPTIAN REGULATORY &amp; TELECOM RULES)</span>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#FCD34D;">DR-01 · DR-02 · DR-03 · DR-04</span>
               </div>
-              <span style="font-family:var(--font-mono);font-size:13px;color:#94A3B8;">ALL 12 MEMBERS · FULL SRS COVERAGE (3.1 – 3.4)</span>
+
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;">
+                ${[
+                  ['DR-01', 'Emergency Regulations',   '#FCA5A5', 'Complements <strong>122 / 123 / 180</strong> with a fixed legal penalty warning against false reports.'],
+                  ['DR-02', 'Data Privacy Law',        '#34D399', 'Follows <strong>Law No. 151 of 2020</strong>: authorized staff access only &amp; retention deletion.'],
+                  ['DR-03', 'National Identity Rules', '#93C5FD', '<strong>14-digit National ID</strong> (birth cert &lt;15) &amp; <strong>guardian consent</strong> under 18.'],
+                  ['DR-04', 'Telecom Standards',       '#FCD34D', 'Zero-rated <strong>Free SMS</strong> short code via <strong>SMPP</strong> (WE, Vodafone, Orange, e&amp;).'],
+                ].map(([id, t, accent, d]) => `
+                  <div class="dark-tile" style="border-top:2.5px solid ${accent};padding:9px 12px;gap:4px;border-radius:11px;">
+                    <div style="display:flex;align-items:center;gap:7px;">
+                      <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;background:${accent};color:#111318;">${id}</span>
+                      <span style="font-size:13px;font-weight:800;color:#FFFFFF;">${t}</span>
+                    </div>
+                    <div style="font-size:12.2px;color:#E2E8F0;line-height:1.35;">${d}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Slim Q&A Footer -->
+            <div style="background:var(--surface);border:1.5px solid var(--rule-strong);color:var(--ink);border-radius:12px;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+              <div style="font-family:var(--font-display);font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;">
+                <span style="color:var(--emerald);">${IC.check(17)}</span>
+                <span>Thank You — Questions &amp; Live Q&amp;A Sandbox Ready.</span>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--muted);">ALL 12 MEMBERS · FULL SRS COVERAGE (3.1 – 3.4)</span>
             </div>
           </div>
         `;
@@ -3625,10 +3755,15 @@
 
         // Slide 10: Admin
         s10SetMode: (m) => { S.s10Mode = m; renderSlide(10); },
-        s10Slide: (k, v) => {
+
+        s10Preview: (k, v, unit) => {
           S.admin[k] = Number(v);
-          logAudit('ADMIN', `Admin updated ${k} to ${v}`);
-          renderSlide(10);
+          const el = document.getElementById(`val-${k}`);
+          if (el) el.textContent = `${v} ${unit}`;
+        },
+        s10Commit: (k, label, v, unit) => {
+          S.admin[k] = Number(v);
+          logAudit('ADMIN', `Admin updated ${label} to ${v} ${unit}`);
         },
       };
 
